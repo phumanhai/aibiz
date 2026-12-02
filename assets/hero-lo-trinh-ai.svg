@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="1200" height="1200" role="img" aria-labelledby="t d">
+  <title id="t">Lộ trình AI cho SME của AIBIZ</title>
+  <desc id="d">Bốn bước: Audit AI 30 phút, Roadmap 30–90 ngày, MVP triển khai, Dashboard và mở rộng; áp dụng cho Marketing, Sales, Vận hành, Nhân sự, Quản trị.</desc>
+  <style>
+    text{font-family:Inter,"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif}
+    .lbl{font-size:13px;font-weight:700;fill:#2F6B4F;letter-spacing:1.2px}
+    .ttl{font-size:26px;font-weight:800;fill:#12263F}
+    .st{font-size:22px;font-weight:700;fill:#12263F}
+    .sub{font-size:17px;fill:#55606A}
+    .num{font-size:18px;font-weight:800;fill:#fff}
+    .pill{font-size:14px;font-weight:700;fill:#2F6B4F}
+    .chip{font-size:14px;font-weight:600;fill:#12263F}
+  </style>
+  <rect x="16" y="16" width="568" height="576" rx="28" fill="#fff" stroke="#D8D4C8"/>
+  <text x="44" y="64" class="lbl">LỘ TRÌNH AI CHO SME</text>
+  <text x="44" y="98" class="ttl">Từ audit đến kết quả đo được</text>
+
+  <!-- đường nối các bước -->
+  <path d="M84 190 V270 M84 290 V370 M84 390 V470" stroke="#2F6B4F" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+
+  <!-- Bước 1 -->
+  <rect x="40" y="128" width="520" height="84" rx="18" fill="#fff" stroke="#D8D4C8"/>
+  <circle cx="84" cy="170" r="20" fill="#2F6B4F"/><text x="84" y="176" text-anchor="middle" class="num">1</text>
+  <text x="124" y="166" class="st">Audit AI</text>
+  <text x="124" y="194" class="sub">Bản đồ cơ hội, use case ưu tiên</text>
+  <rect x="430" y="156" width="110" height="28" rx="14" fill="#E6F0EA"/><text x="485" y="175" text-anchor="middle" class="pill">30 phút</text>
+
+  <!-- Bước 2 -->
+  <rect x="40" y="228" width="520" height="84" rx="18" fill="#fff" stroke="#D8D4C8"/>
+  <circle cx="84" cy="270" r="20" fill="#2F6B4F"/><text x="84" y="276" text-anchor="middle" class="num">2</text>
+  <text x="124" y="266" class="st">Roadmap</text>
+  <text x="124" y="294" class="sub">Workflow, dữ liệu và KPI</text>
+  <rect x="430" y="256" width="110" height="28" rx="14" fill="#E6F0EA"/><text x="485" y="275" text-anchor="middle" class="pill">30–90 ngày</text>
+
+  <!-- Bước 3 -->
+  <rect x="40" y="328" width="520" height="84" rx="18" fill="#fff" stroke="#D8D4C8"/>
+  <circle cx="84" cy="370" r="20" fill="#2F6B4F"/><text x="84" y="376" text-anchor="middle" class="num">3</text>
+  <text x="124" y="366" class="st">MVP triển khai</text>
+  <text x="124" y="394" class="sub">AI Agent, Automation chạy thật</text>
+  <rect x="430" y="356" width="110" height="28" rx="14" fill="#E6F0EA"/><text x="485" y="375" text-anchor="middle" class="pill">Chạy thử</text>
+
+  <!-- Bước 4 -->
+  <rect x="40" y="428" width="520" height="84" rx="18" fill="#12263F"/>
+  <circle cx="84" cy="470" r="20" fill="#8DBFA3"/><text x="84" y="476" text-anchor="middle" class="num" style="fill:#12263F">4</text>
+  <text x="124" y="466" class="st" style="fill:#F4F2EC">Dashboard &amp; mở rộng</text>
+  <text x="124" y="494" class="sub" style="fill:#BFD3C7">Đo hiệu quả và nhân rộng</text>
+  <rect x="462" y="476" width="14" height="18" rx="3" fill="#8DBFA3"/>
+  <rect x="482" y="466" width="14" height="28" rx="3" fill="#8DBFA3"/>
+  <rect x="502" y="456" width="14" height="38" rx="3" fill="#8DBFA3"/>
+  <rect x="522" y="444" width="14" height="50" rx="3" fill="#F4F2EC"/>
+
+  <!-- Phòng ban áp dụng -->
+  <g>
+    <rect x="70" y="534" width="96" height="32" rx="16" fill="#F4F2EC" stroke="#D8D4C8"/><text x="118" y="555" text-anchor="middle" class="chip">Marketing</text>
+    <rect x="176" y="534" width="66" height="32" rx="16" fill="#F4F2EC" stroke="#D8D4C8"/><text x="209" y="555" text-anchor="middle" class="chip">Sales</text>
+    <rect x="252" y="534" width="90" height="32" rx="16" fill="#F4F2EC" stroke="#D8D4C8"/><text x="297" y="555" text-anchor="middle" class="chip">Vận hành</text>
+    <rect x="352" y="534" width="82" height="32" rx="16" fill="#F4F2EC" stroke="#D8D4C8"/><text x="393" y="555" text-anchor="middle" class="chip">Nhân sự</text>
+    <rect x="444" y="534" width="86" height="32" rx="16" fill="#F4F2EC" stroke="#D8D4C8"/><text x="487" y="555" text-anchor="middle" class="chip">Quản trị</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 700" width="1120" height="1400" role="img" aria-labelledby="t d">
+  <title id="t">OPC Business OS – vận hành tinh gọn bằng AI</title>
+  <desc id="d">Trung tâm OPC Business OS kết nối Sản phẩm/Dịch vụ, Khách hàng, Vận hành, Báo cáo, Bán hàng, Marketing. Dòng chảy kinh doanh: Lead, Khách hàng, Đơn hàng/Hợp đồng, Doanh thu, Dòng tiền, Hiệu suất.</desc>
+  <style>
+    text{font-family:Inter,"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif}
+    .lbl{font-size:13px;font-weight:700;fill:#8DBFA3;letter-spacing:1.2px}
+    .ttl{font-size:24px;font-weight:800;fill:#F4F2EC}
+    .node{font-size:14px;font-weight:600;fill:#F4F2EC}
+    .chip{font-size:13px;font-weight:600;fill:#F4F2EC}
+    .arr{font-size:14px;font-weight:700;fill:#8DBFA3}
+  </style>
+  <rect x="0" y="0" width="560" height="700" fill="#12263F"/>
+  <text x="36" y="52" class="lbl">OPC BUSINESS OS</text>
+  <text x="36" y="86" class="ttl">Vận hành tinh gọn bằng AI</text>
+
+  <!-- đường nối hub - các mảng -->
+  <g stroke="#2F6B4F" stroke-width="2">
+    <line x1="280" y1="320" x2="280" y2="150"/>
+    <line x1="280" y1="320" x2="427" y2="235"/>
+    <line x1="280" y1="320" x2="427" y2="405"/>
+    <line x1="280" y1="320" x2="280" y2="490"/>
+    <line x1="280" y1="320" x2="133" y2="405"/>
+    <line x1="280" y1="320" x2="133" y2="235"/>
+  </g>
+
+  <!-- trung tâm -->
+  <circle cx="280" cy="320" r="78" fill="#0B1A2C" stroke="#2F6B4F" stroke-width="2"/>
+  <circle cx="280" cy="320" r="64" fill="#2F6B4F"/>
+  <text x="280" y="314" text-anchor="middle" style="font-size:28px;font-weight:800;fill:#fff">OPC</text>
+  <text x="280" y="338" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#E6F0EA">Business OS</text>
+
+  <!-- 6 mảng -->
+  <g>
+    <rect x="200" y="128" width="160" height="44" rx="14" fill="#0B1A2C" stroke="#8DBFA3" stroke-width="1.5"/><text x="280" y="155" text-anchor="middle" class="node">Sản phẩm/Dịch vụ</text>
+    <rect x="352" y="213" width="150" height="44" rx="14" fill="#0B1A2C" stroke="#8DBFA3" stroke-width="1.5"/><text x="427" y="240" text-anchor="middle" class="node">Khách hàng</text>
+    <rect x="352" y="383" width="150" height="44" rx="14" fill="#0B1A2C" stroke="#8DBFA3" stroke-width="1.5"/><text x="427" y="410" text-anchor="middle" class="node">Vận hành</text>
+    <rect x="205" y="468" width="150" height="44" rx="14" fill="#0B1A2C" stroke="#8DBFA3" stroke-width="1.5"/><text x="280" y="495" text-anchor="middle" class="node">Báo cáo</text>
+    <rect x="58" y="383" width="150" height="44" rx="14" fill="#0B1A2C" stroke="#8DBFA3" stroke-width="1.5"/><text x="133" y="410" text-anchor="middle" class="node">Bán hàng</text>
+    <rect x="58" y="213" width="150" height="44" rx="14" fill="#0B1A2C" stroke="#8DBFA3" stroke-width="1.5"/><text x="133" y="240" text-anchor="middle" class="node">Marketing</text>
+  </g>
+
+  <!-- dòng chảy kinh doanh -->
+  <path d="M36 548 H524" stroke="#1E3A5A"/>
+  <text x="36" y="578" class="lbl">DÒNG CHẢY KINH DOANH</text>
+  <g>
+    <rect x="36" y="594" width="58" height="32" rx="16" fill="#1E3A5A"/><text x="65" y="615" text-anchor="middle" class="chip">Lead</text>
+    <text x="107" y="615" text-anchor="middle" class="arr">→</text>
+    <rect x="120" y="594" width="100" height="32" rx="16" fill="#1E3A5A"/><text x="170" y="615" text-anchor="middle" class="chip">Khách hàng</text>
+    <text x="233" y="615" text-anchor="middle" class="arr">→</text>
+    <rect x="246" y="594" width="156" height="32" rx="16" fill="#1E3A5A"/><text x="324" y="615" text-anchor="middle" class="chip">Đơn hàng/Hợp đồng</text>
+    <text x="415" y="615" text-anchor="middle" class="arr">→</text>
+
+    <rect x="36" y="640" width="96" height="32" rx="16" fill="#1E3A5A"/><text x="84" y="661" text-anchor="middle" class="chip">Doanh thu</text>
+    <text x="145" y="661" text-anchor="middle" class="arr">→</text>
+    <rect x="158" y="640" width="96" height="32" rx="16" fill="#1E3A5A"/><text x="206" y="661" text-anchor="middle" class="chip">Dòng tiền</text>
+    <text x="267" y="661" text-anchor="middle" class="arr">→</text>
+    <rect x="280" y="640" width="96" height="32" rx="16" fill="#2F6B4F"/><text x="328" y="661" text-anchor="middle" class="chip">Hiệu suất</text>
+  </g>
+</svg>

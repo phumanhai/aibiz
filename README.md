@@ -12,17 +12,17 @@ Landing page tinh cho AIBIZ - AI for Business Growth. Trang duoc toi uu theo huo
 
 Thu muc `assets/` hien chi giu cac file dang duoc `index.html` tham chieu:
 
-- `logo-aibiz.png` - logo tren header/footer.
-- `visual-ai-growth-os.png` - visual hero ben phai.
-- `visual-ai-audit-score.png` - anh minh hoa muc Buoi chan doan AI cho SME.
-- `visual-ai-marketing.png` - nhom AI Marketing/Content.
-- `visual-ai-sales.png` - nhom AI Sales/Lead Pipeline.
-- `visual-ai-automation.png` - nhom Workflow Automation.
-- `visual-ai-hr.png` - nhom HR AI Assistant.
-- `visual-ai-knowledge.png` - nhom Knowledge Hub.
-- `visual-ai-dashboard.png` - nhom Business Dashboard.
-- `visual-opc-business-os.png` - anh minh hoa OPC Business OS.
-- `ngo-phu-manh.png` - anh chuyen gia.
+- `logo-aibiz.webp` - logo tren header/footer.
+- `hero-lo-trinh-ai.svg` - so do lo trinh AI (hero).
+- `audit-ai-30-phut.svg` - so do buoi Audit AI 30 phut.
+- `visual-ai-marketing.webp` - nhom AI Marketing/Content.
+- `visual-ai-sales.webp` - nhom AI Sales/Lead Pipeline.
+- `visual-ai-automation.webp` - nhom Workflow Automation.
+- `visual-ai-hr.webp` - nhom HR AI Assistant.
+- `visual-ai-knowledge.webp` - nhom Knowledge Hub.
+- `visual-ai-dashboard.webp` - nhom Business Dashboard.
+- `opc-business-os.svg` - so do OPC Business OS.
+- `ngo-phu-manh.webp` - anh chuyen gia.
 - `zalo-qr.png` - QR Zalo so 098 342 3822.
 
 ## Noi dung va tinh nang chinh

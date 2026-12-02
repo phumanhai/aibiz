@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 328" width="1280" height="656" role="img" aria-labelledby="t d">
+  <title id="t">Buổi Audit AI 30 phút</title>
+  <desc id="d">Từ bài toán kinh doanh, qua buổi Audit AI 30 phút, đến lộ trình triển khai 30–90 ngày.</desc>
+  <style>
+    text{font-family:Inter,"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif}
+    .lbl{font-size:20px;font-weight:700;fill:#2F6B4F;letter-spacing:1px}
+    .big{font-size:28px;font-weight:800;fill:#12263F}
+    .sub{font-size:20px;fill:#55606A}
+  </style>
+  <rect x="0" y="0" width="640" height="328" rx="24" fill="#FAF9F5"/>
+  <text x="32" y="50" class="lbl">BUỔI AUDIT AI · 30 PHÚT</text>
+
+  <rect x="32" y="78" width="170" height="168" rx="18" fill="#fff" stroke="#D8D4C8"/>
+  <text x="117" y="146" text-anchor="middle" class="big">Bài toán</text>
+  <text x="117" y="180" text-anchor="middle" class="sub">kinh doanh</text>
+
+  <path d="M212 162 H236" stroke="#2F6B4F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M230 153 L241 162 L230 171" fill="none" stroke="#2F6B4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="250" y="78" width="170" height="168" rx="18" fill="#2F6B4F"/>
+  <text x="335" y="146" text-anchor="middle" class="big" style="fill:#fff">Audit AI</text>
+  <text x="335" y="180" text-anchor="middle" class="sub" style="fill:#E6F0EA">30 phút</text>
+
+  <path d="M430 162 H454" stroke="#2F6B4F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M448 153 L459 162 L448 171" fill="none" stroke="#2F6B4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="468" y="78" width="140" height="168" rx="18" fill="#12263F"/>
+  <text x="538" y="146" text-anchor="middle" class="big" style="fill:#F4F2EC">Lộ trình</text>
+  <text x="538" y="180" text-anchor="middle" class="sub" style="fill:#8DBFA3">30–90 ngày</text>
+
+  <text x="32" y="292" class="sub">Rõ việc cần làm, rõ điểm bắt đầu.</text>
+</svg>
