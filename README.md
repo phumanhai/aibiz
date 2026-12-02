@@ -22,7 +22,7 @@ Thu muc `assets/` hien chi giu cac file dang duoc `index.html` tham chieu:
 - `visual-ai-knowledge.webp` - nhom Knowledge Hub.
 - `visual-ai-dashboard.webp` - nhom Business Dashboard.
 - `opc-business-os.svg` - so do OPC Business OS.
-- `ngo-phu-manh.webp` - anh chuyen gia.
+- `ngo-phu-manh-2026.webp` - anh chuyen gia.
 - `zalo-qr.png` - QR Zalo so 098 342 3822.
 
 ## Noi dung va tinh nang chinh
