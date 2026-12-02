@@ -80,15 +80,6 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .ico{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:0 0 auto}
 @keyframes barGrow{from{transform:scaleY(.2);opacity:.45}to{transform:scaleY(1);opacity:.94}}
 @keyframes lineLoad{from{transform:scaleX(.3);opacity:.45}to{transform:scaleX(1);opacity:1}}
-.outcomes{background:radial-gradient(circle at 12% 10%, rgba(18,38,63,.26), transparent 28%), radial-gradient(circle at 92% 20%, rgba(47,107,79,.16), transparent 28%), linear-gradient(180deg,#F4F2EC,#FFFFFF)}
-.outcome-strip{display:grid;grid-template-columns:1.05fr repeat(3,1fr);align-items:stretch}
-.outcome-intro{padding:26px 24px;border-radius:24px;background:linear-gradient(145deg,var(--deep),var(--navy) 56%,var(--blue));color:#fff;box-shadow:0 18px 44px rgba(11,26,44,.22)}
-.outcome-intro h2{margin:10px 0 8px;font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.02em}
-.outcome-intro p{margin:0;color:#D8D4C8}
-.outcome-card{padding:22px;border-radius:24px;background:#fff;border:1px solid rgba(18,38,63,.12);box-shadow:0 12px 30px rgba(11,26,44,.09)}
-.outcome-card strong{display:block;color:var(--blue);font-size:15px;margin-bottom:8px}
-.outcome-card h3{margin:0 0 8px;color:var(--navy);font-size:20px;line-height:1.18}
-.outcome-card p{margin:0;color:var(--muted)}
 .problems{grid-template-columns:repeat(4,1fr)}
 .solution{background:linear-gradient(180deg,#FFFFFF,#FAF9F5)}
 .layers{grid-template-columns:repeat(4,1fr)}
@@ -156,9 +147,6 @@ input:focus, select:focus, textarea:focus{border-color:rgba(18,38,63,.62);box-sh
 .consent .consent-check{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.5;cursor:pointer}
 .consent .consent-check input{width:20px;height:20px;min-height:0;margin-top:2px;flex:0 0 auto;accent-color:var(--blue)}
 .consent a{color:var(--blue);text-decoration:underline}
-.final-cta{background:linear-gradient(135deg,var(--deep),var(--navy) 48%,var(--blue));color:#fff;text-align:center}
-.final-cta h2{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.055em;margin:0 0 14px}
-.final-cta p{color:#D8D4C8;max-width:700px;margin:0 auto 26px;font-size:18px}
 footer{background:#0B1A2C;color:#D8D4C8}
 .footer-grid{display:grid;grid-template-columns:1.3fr .8fr 1.1fr .8fr}
 footer h4{color:#fff;margin:0 0 14px}
@@ -173,8 +161,6 @@ footer a{display:block;margin:8px 0}
   .problems, .layers, .packages, .steps, .b2b-grid, .faq-grid{grid-template-columns:repeat(2,1fr)}
   .solutions-grid{grid-template-columns:repeat(2,1fr)}
   .solution-visual{height:170px}
-  .outcome-strip{grid-template-columns:1fr 1fr}
-  .outcome-intro{grid-column:1/-1}
 }
 @media (max-width: 680px){
   .container{width:min(100% - 28px, var(--max))}
@@ -183,7 +169,7 @@ footer a{display:block;margin:8px 0}
   .logo-wrap{min-width:auto}
   .logo{height:58px}
   .nav-cta .btn{display:none}
-  .hero-metrics, .problems, .layers, .solutions-grid, .packages, .steps, .footer-grid, .outcome-strip, .b2b-grid, .faq-grid{grid-template-columns:1fr}
+  .hero-metrics, .problems, .layers, .solutions-grid, .packages, .steps, .footer-grid, .b2b-grid, .faq-grid{grid-template-columns:1fr}
   .solution-visual{height:auto;min-height:172px}
   .solution-visual.image-visual{min-height:0}
   .hero-actions{display:grid}
@@ -386,8 +372,6 @@ header .menu{gap:16px !important;flex:1 1 auto;justify-content:center;min-width:
 header .menu a, header .phone, header .btn{white-space:nowrap !important}
 header .nav-cta{flex:0 0 auto;gap:10px !important}
 header .nav-cta .btn{padding:12px 18px !important}
-.outcome-intro .eyebrow{background:rgba(255,255,255,.96) !important;color:#12263F !important;border-color:rgba(255,255,255,.62) !important;box-shadow:0 12px 24px rgba(11,26,44,.18)}
-.outcome-intro .eyebrow .dot{background:linear-gradient(135deg,#2F6B4F,#2F6B4F) !important}
 .solution-visual.image-visual .visual-image{object-fit:contain !important;background:#fff !important}
 @media (max-width:1280px){
   header .menu{gap:12px !important;font-size:13px !important}
@@ -403,9 +387,6 @@ header .nav-cta .btn{padding:12px 18px !important}
 .card h3{margin-bottom:7px !important}
 .ai-chip-row{margin-bottom:18px !important}
 .hero-visual-image, .hero-visual-image .visual-image{min-height:430px !important}
-.outcomes{padding:24px 0 44px !important}
-.outcome-strip{gap:12px !important}
-.outcome-intro, .outcome-card{padding:18px !important;border-radius:20px !important}
 .audit-offer{gap:18px !important;margin-top:22px !important}
 .audit-panel{padding:24px !important;background:radial-gradient(circle at 88% 18%,rgba(18,38,63,.28),transparent 34%), linear-gradient(135deg,#1E3A5A 0%,#2F6B4F 62%,#2F6B4F 100%) !important}
 .audit-panel p{color:#F4F2EC !important}
@@ -435,7 +416,6 @@ header .nav-cta .btn{padding:12px 18px !important}
 form{gap:12px !important}
 input, select, textarea{padding:11px 12px !important;border-radius:14px !important}
 .zalo-contact-card{margin-top:18px !important}
-.final-cta{padding:48px 0 !important}
 footer{padding:40px 0 22px !important}
 .footer-grid{gap:20px !important;margin-bottom:22px !important}
 @media (max-width:1080px){
@@ -452,12 +432,10 @@ footer{padding:40px 0 22px !important}
   .hero-title{margin-bottom:20px !important}
   .hero p{margin-bottom:20px !important}
   .card{padding:17px !important}
-  .outcomes{padding:20px 0 34px !important}
   .audit-visual{max-width:100% !important;padding:8px !important}
   .audit-visual img{aspect-ratio:1.65/1 !important}
   .opc-image-replacement{border-radius:22px !important}
   .expert-photo{min-height:320px !important}
-  .final-cta{padding:40px 0 !important}
 }
 .opc-image-replacement{background:#12263F !important}
 .opc-image-replacement .visual-image{transform:scale(1.045) !important;transform-origin:center center !important;object-fit:cover !important;object-position:center center !important;filter:saturate(1.02) brightness(1.02)}
@@ -466,13 +444,13 @@ footer{padding:40px 0 22px !important}
 .lead-form-title{font-size:clamp(30px,3.2vw,40px) !important;line-height:1.12 !important;letter-spacing:-.025em !important;color:var(--navy);margin:10px 0 12px}
 .expert h2, .final-cta h2{font-size:clamp(30px,3.4vw,42px) !important;line-height:1.12 !important;letter-spacing:-.025em !important}
 .audit-panel h3{font-size:24px !important;line-height:1.16 !important}
-.card h3, .outcome-card h3, .opc-card h3, .faq-item h3{font-size:20px !important;line-height:1.24 !important}
+.card h3, .opc-card h3, .faq-item h3{font-size:20px !important;line-height:1.24 !important}
 .solution-card h3, .packages h3{font-size:21px !important}
 @media (max-width:768px){
   .section-head h2, .expert h2, .final-cta h2{font-size:clamp(26px,7vw,31px) !important;line-height:1.14 !important}
   .section-head h2.balanced-title{max-width:92vw;font-size:clamp(25px,6.6vw,30px) !important;line-height:1.18 !important}
   .lead-form-title{font-size:clamp(26px,7vw,31px) !important;line-height:1.14 !important}
-  .card h3, .outcome-card h3, .opc-card h3, .faq-item h3, .solution-card h3, .packages h3{font-size:19px !important}
+  .card h3, .opc-card h3, .faq-item h3, .solution-card h3, .packages h3{font-size:19px !important}
 }
 .hero{padding:50px 0 38px !important}
 .hero-grid{grid-template-columns:minmax(0,.48fr) minmax(0,.52fr) !important;gap:42px !important;align-items:center !important}
@@ -515,17 +493,7 @@ footer{padding:40px 0 22px !important}
   .hero-actions{display:grid !important}
   .hero-visual-image{height:auto !important;aspect-ratio:1 / 1 !important}
 }
-.outcome-intro, .outcome-card{position:relative !important;overflow:hidden !important}
-.outcome-interactive{cursor:pointer !important;user-select:none !important;transform:translateY(0) scale(1) !important;transition:transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease !important}
-.outcome-interactive:hover{transform:translateY(-4px) !important}
-.outcome-interactive:focus-visible{outline:3px solid rgba(18,38,63,.42) !important;outline-offset:4px !important}
-.outcome-interactive.is-active{transform:translateY(-6px) scale(1.015) !important;border-color:rgba(18,38,63,.46) !important;box-shadow:0 20px 42px rgba(11,26,44,.16), 0 0 0 1px rgba(18,38,63,.22) inset, 0 0 34px rgba(18,38,63,.18) !important}
-.outcome-card.outcome-interactive.is-active{background:linear-gradient(180deg,#FFFFFF 0%,#FAF9F5 100%) !important}
-.outcome-intro.outcome-interactive.is-active{box-shadow:0 22px 48px rgba(11,26,44,.24), 0 0 0 1px rgba(233,230,220,.30) inset, 0 0 36px rgba(18,38,63,.24) !important}
-.outcome-ripple{position:absolute;width:18px;height:18px;left:var(--ripple-x);top:var(--ripple-y);pointer-events:none;border-radius:999px;background:radial-gradient(circle,rgba(18,38,63,.42),rgba(47,107,79,.18) 48%,transparent 72%);transform:translate(-50%,-50%) scale(1);animation:outcomeRipple .62s ease-out forwards}
-@keyframes outcomeRipple{to{ opacity:0; transform:translate(-50%,-50%) scale(18); }}
 @media (prefers-reduced-motion:reduce){
-  .outcome-interactive, .outcome-ripple{transition:none !important;animation:none !important}
 }
 :root{--navy:#12263F;--navy-deep:#0B1A2C;--navy-soft:#1E3A5A;--moss:#2F6B4F;--moss-hover:#285C44;--moss-light:#8DBFA3;--moss-tint:#E6F0EA;--ivory:#F4F2EC;--line-warm:#D8D4C8;--ink:#1E2A2F}
 body{background:var(--ivory) !important;color:var(--ink)}
@@ -552,6 +520,14 @@ html:not(.js) .reveal{opacity:1 !important;transform:none !important}
 }
 footer .footer-grid a{display:block;padding:9px 0;line-height:1.4}
 footer .copyright a{display:inline-block;padding:9px 0}
+
+/* Bố cục gọn 2026-12-02 */
+.sub-head{max-width:760px;margin:56px auto 22px;text-align:center}
+.sub-head h3{margin:10px 0 8px;color:var(--navy);font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em}
+.sub-head p{margin:0;color:var(--muted)}
+.commit-block{margin-top:48px}
+.commit-block .sub-head{margin-top:0}
+@media (max-width:560px){.sub-head{margin-top:40px}}
 </style>
 </head>
 <body>
@@ -562,14 +538,11 @@ footer .copyright a{display:inline-block;padding:9px 0}
 </a>
 <nav class="menu">
 <a href="#audit-ai">Audit AI</a>
-<a href="#van-de">Vấn đề</a>
 <a href="#giai-phap">Giải pháp</a>
 <a href="#dich-vu">Dịch vụ</a>
-<a href="#opc">Gói OPC</a>
 <a href="#quy-trinh">Quy trình</a>
-<a href="#faq">FAQ</a>
 <a href="#chuyen-gia">Chuyên gia</a>
-<a href="#lien-he">Liên hệ</a>
+<a href="#faq">FAQ</a>
 </nav>
 <div class="nav-cta">
 <span class="phone">098 342 3822</span>
@@ -579,14 +552,12 @@ footer .copyright a{display:inline-block;padding:9px 0}
 </div>
 <div class="container mobile-menu" id="mobileMenu">
 <a href="#audit-ai">Audit AI</a>
-<a href="#van-de">Vấn đề</a>
 <a href="#giai-phap">Giải pháp</a>
 <a href="#dich-vu">Dịch vụ</a>
-<a href="#opc">Gói OPC</a>
 <a href="#quy-trinh">Quy trình</a>
-<a href="#faq">FAQ</a>
 <a href="#chuyen-gia">Chuyên gia</a>
-<a href="#lien-he">Liên hệ</a>
+<a href="#faq">FAQ</a>
+<a href="#lien-he">Đăng ký Audit AI</a>
 </div>
 </header><div class="scroll-progress" id="scrollProgress"></div>
 <main id="home">
@@ -617,36 +588,12 @@ footer .copyright a{display:inline-block;padding:9px 0}
 </div>
 </div>
 </section>
-<section class="outcomes">
-<div class="container outcome-strip">
-<div class="outcome-intro reveal">
-<div class="eyebrow"><span class="dot"></span>Sau buổi Audit AI</div>
-<h2>Rõ việc cần làm, rõ điểm bắt đầu</h2>
-<p>Không bán công cụ trước. AIBIZ xác định bài toán, dữ liệu và workflow có khả năng tạo kết quả nhanh nhất.</p>
-</div>
-<div class="outcome-card reveal">
-<strong>01</strong>
-<h3>Bản đồ cơ hội AI</h3>
-<p>Nhìn rõ điểm có thể dùng AI trong marketing, sales, vận hành, nhân sự và quản trị.</p>
-</div>
-<div class="outcome-card reveal">
-<strong>02</strong>
-<h3>Workflow ưu tiên</h3>
-<p>Chọn 1-3 quy trình nên tự động hóa trước để giảm việc lặp lại và tăng tốc xử lý.</p>
-</div>
-<div class="outcome-card reveal">
-<strong>03</strong>
-<h3>Lộ trình 30-90 ngày</h3>
-<p>Có hướng triển khai AI Agent, Automation và dashboard theo năng lực hiện tại của doanh nghiệp.</p>
-</div>
-</div>
-</section>
 <section class="section" id="audit-ai">
 <div class="container">
 <div class="section-head reveal">
-<div class="eyebrow"><span class="dot"></span>Offer B2B đầu tiên</div>
+<div class="eyebrow"><span class="dot"></span>Audit AI miễn phí</div>
 <h2 class="balanced-title">Audit AI 30 phút để chọn đúng điểm bắt đầu</h2>
-<p>Phù hợp khi doanh nghiệp muốn dùng AI nhưng chưa rõ nên bắt đầu từ marketing, sales, vận hành, dữ liệu hay dashboard quản trị.</p>
+<p>Phù hợp khi doanh nghiệp muốn dùng AI nhưng chưa rõ nên bắt đầu từ marketing, sales, vận hành, dữ liệu hay dashboard quản trị. Không bán công cụ trước: sau buổi audit, anh/chị rõ việc cần làm và rõ điểm bắt đầu.</p>
 </div>
 <div class="audit-offer">
 <div class="audit-panel reveal">
@@ -658,7 +605,7 @@ footer .copyright a{display:inline-block;padding:9px 0}
 </div>
 </div>
 <div class="grid layers">
-<div class="card reveal"><div class="package-tag">Đầu ra 01</div><h3>Bản đồ cơ hội AI</h3><p>Xác định các điểm có thể dùng AI trong marketing, sales, chăm sóc khách hàng, vận hành và tri thức nội bộ.</p></div>
+<div class="card reveal"><div class="package-tag">Đầu ra 01</div><h3>Bản đồ cơ hội AI</h3><p>Xác định các điểm có thể dùng AI trong marketing, sales, chăm sóc khách hàng, vận hành, nhân sự và tri thức nội bộ.</p></div>
 <div class="card reveal"><div class="package-tag">Đầu ra 02</div><h3>Use case ưu tiên</h3><p>Chọn 1-3 workflow có khả năng tạo hiệu quả nhanh nhất, tránh triển khai dàn trải hoặc chạy theo xu hướng.</p></div>
 <div class="card reveal"><div class="package-tag">Đầu ra 03</div><h3>Roadmap 30-90 ngày</h3><p>Đề xuất lộ trình MVP, công cụ nên dùng, dữ liệu cần chuẩn bị và chỉ số theo dõi hiệu quả.</p></div>
 <div class="card reveal"><div class="package-tag">Đầu ra 04</div><h3>Khuyến nghị triển khai</h3><p>Làm rõ nên đào tạo đội ngũ, xây AI Agent, tự động hóa workflow hay dựng dashboard trước.</p></div>
@@ -666,22 +613,7 @@ footer .copyright a{display:inline-block;padding:9px 0}
 </div>
 </div>
 </section>
-<section class="section solution" id="doi-tuong">
-<div class="container">
-<div class="section-head reveal">
-<div class="eyebrow"><span class="dot"></span>Dành cho ai</div>
-<h2>Thiết kế cho người ra quyết định B2B</h2>
-<p>Mỗi nhóm người mua có mục tiêu khác nhau. AIBIZ giúp chuyển nhu cầu đó thành workflow, dữ liệu và chỉ số triển khai cụ thể.</p>
-</div>
-<div class="grid b2b-grid">
-<div class="card b2b-card reveal"><span class="mini-label">CEO / Founder</span><h3>Muốn tăng hiệu suất đội ngũ</h3><p>Cần nhìn rõ AI nên tạo tác động ở đâu trước: lead, doanh thu, vận hành, chi phí hay quản trị.</p></div>
-<div class="card b2b-card reveal"><span class="mini-label">Sales / Marketing</span><h3>Muốn tăng tốc phễu bán hàng</h3><p>Cần hệ thống tạo nội dung, phân loại lead, nhắc follow-up và báo cáo hiệu quả chiến dịch.</p></div>
-<div class="card b2b-card reveal"><span class="mini-label">Vận hành / HR</span><h3>Muốn giảm việc lặp lại</h3><p>Cần tự động hóa báo cáo, tài liệu, chính sách, đào tạo nội bộ và các tác vụ xử lý thủ công.</p></div>
-<div class="card b2b-card reveal"><span class="mini-label">Chủ doanh nghiệp nhỏ</span><h3>Muốn vận hành tinh gọn</h3><p>Cần mô hình OPC để quản lý sản phẩm, khách hàng, đơn hàng, dòng tiền và chăm sóc khách hàng bằng AI.</p></div>
-</div>
-</div>
-</section>
-<section class="section" id="van-de">
+<section class="section solution" id="van-de">
 <div class="container">
 <div class="section-head reveal">
 <div class="eyebrow"><span class="dot"></span>Vấn đề cốt lõi</div>
@@ -694,29 +626,25 @@ footer .copyright a{display:inline-block;padding:9px 0}
 <div class="card reveal"><div class="icon">03</div><h3>Vận hành còn thủ công</h3><p>Nhiều tác vụ lặp lại như gửi email, tổng hợp báo cáo, phân loại dữ liệu và nhắc việc vẫn làm bằng tay.</p></div>
 <div class="card reveal"><div class="icon">04</div><h3>Dữ liệu chưa thành tài sản</h3><p>File, tài liệu, khách hàng, quy trình và tri thức nội bộ chưa được tổ chức thành kho tri thức có thể dùng với AI.</p></div>
 </div>
+<div class="sub-head reveal" id="doi-tuong">
+<span class="mini-label">Dành cho ai</span>
+<h3>Thiết kế cho người ra quyết định B2B</h3>
+<p>Mỗi nhóm người mua có mục tiêu khác nhau. AIBIZ giúp chuyển nhu cầu đó thành workflow, dữ liệu và chỉ số triển khai cụ thể.</p>
+</div>
+<div class="grid b2b-grid">
+<div class="card b2b-card reveal"><span class="mini-label">CEO / Founder</span><h3>Muốn tăng hiệu suất đội ngũ</h3><p>Cần nhìn rõ AI nên tạo tác động ở đâu trước: lead, doanh thu, vận hành, chi phí hay quản trị.</p></div>
+<div class="card b2b-card reveal"><span class="mini-label">Sales / Marketing</span><h3>Muốn tăng tốc phễu bán hàng</h3><p>Cần hệ thống tạo nội dung, phân loại lead, nhắc follow-up và báo cáo hiệu quả chiến dịch.</p></div>
+<div class="card b2b-card reveal"><span class="mini-label">Vận hành / HR</span><h3>Muốn giảm việc lặp lại</h3><p>Cần tự động hóa báo cáo, tài liệu, chính sách, đào tạo nội bộ và các tác vụ xử lý thủ công.</p></div>
+<div class="card b2b-card reveal"><span class="mini-label">Chủ doanh nghiệp nhỏ</span><h3>Muốn vận hành tinh gọn</h3><p>Cần mô hình OPC để quản lý sản phẩm, khách hàng, đơn hàng, dòng tiền và chăm sóc khách hàng bằng AI.</p></div>
+</div>
 </div>
 </section>
-<section class="section solution" id="giai-phap">
+<section class="section" id="giai-phap">
 <div class="container">
 <div class="section-head reveal">
-<div class="eyebrow"><span class="dot"></span>Giải pháp hệ thống</div>
+<div class="eyebrow"><span class="dot"></span>Giải pháp</div>
 <h2>Biến AI thành năng lực vận hành thực tế</h2>
-<p>AIBIZ bắt đầu từ bài toán kinh doanh, sau đó thiết kế AI Agent, workflow và dashboard để đội ngũ dùng được trong công việc hằng ngày.</p>
-</div>
-<div class="grid layers">
-<div class="card reveal"><div class="icon">1</div><h3>Chuẩn hóa bài toán</h3><p>Xác định điểm nghẽn trong marketing, sales, vận hành, nhân sự và quản trị.</p></div>
-<div class="card reveal"><div class="icon">2</div><h3>Thiết kế AI Workflow</h3><p>Biến các tác vụ lặp lại thành quy trình có thể tự động hóa bằng AI và công cụ no-code.</p></div>
-<div class="card reveal"><div class="icon">3</div><h3>Xây AI Agent</h3><p>Tạo trợ lý AI cho nội dung, bán hàng, chăm sóc lead, tra cứu tri thức và báo cáo.</p></div>
-<div class="card reveal"><div class="icon">4</div><h3>Đo lường hiệu quả</h3><p>Theo dõi hiệu quả thông qua chỉ số lead, nội dung, doanh thu, vận hành và năng suất đội ngũ.</p></div>
-</div>
-</div>
-</section>
-<section class="section" id="nhom-giai-phap">
-<div class="container">
-<div class="section-head reveal">
-<div class="eyebrow"><span class="dot"></span>6 nhóm giải pháp</div>
-<h2>6 nhóm AI Business cho SME</h2>
-<p>Từ marketing, sales, vận hành đến nhân sự và quản trị, AIBIZ giúp doanh nghiệp bắt đầu từ bài toán cụ thể rồi mở rộng thành hệ thống.</p>
+<p>6 nhóm AI Business cho SME: từ marketing, sales, vận hành đến nhân sự và quản trị. AIBIZ bắt đầu từ một bài toán cụ thể, thiết kế AI Agent, workflow và dashboard để đội ngũ dùng được hằng ngày, rồi mới mở rộng thành hệ thống.</p>
 </div>
 <div class="grid solutions-grid">
 <div class="card solution-card reveal stagger-item" style="--delay:90ms">
@@ -766,10 +694,41 @@ footer .copyright a{display:inline-block;padding:9px 0}
 </div>
 </div>
 </section>
+<section class="section solution" id="dich-vu">
+<div class="container">
+<div class="section-head reveal">
+<div class="eyebrow"><span class="dot"></span>Dịch vụ</div>
+<h2>4 gói triển khai theo mức độ sẵn sàng của doanh nghiệp</h2>
+<p>Bắt đầu nhỏ từ một bài toán rõ, đo hiệu quả bằng chỉ số cụ thể, sau đó mới mở rộng thành hệ thống AI Business.</p>
+</div>
+<div class="grid packages">
+<div class="card reveal">
+<div class="package-head"><div class="icon">01</div><span class="package-tag">30-60 phút</span></div><h3>AI Business Audit</h3><p>Dành cho doanh nghiệp muốn biết nên bắt đầu AI từ đâu trước khi đầu tư triển khai.</p>
+<ul class="package-list"><li>Bản đồ cơ hội AI theo phòng ban</li><li>1-3 use case ưu tiên</li><li>Khuyến nghị bước triển khai đầu tiên</li></ul>
+<a class="btn btn-secondary" href="#lien-he">Đăng ký Audit</a>
+</div>
+<div class="card reveal">
+<div class="package-head"><div class="icon">02</div><span class="package-tag">30-90 ngày</span></div><h3>AI Business Roadmap</h3><p>Dành cho CEO và đội ngũ quản lý cần một lộ trình AI bài bản, có phạm vi và chỉ số đo.</p>
+<ul class="package-list"><li>Danh sách workflow ưu tiên</li><li>Kiến trúc dữ liệu và công cụ</li><li>KPI triển khai theo giai đoạn</li></ul>
+<a class="btn btn-secondary" href="#lien-he">Tư vấn Roadmap</a>
+</div>
+<div class="card reveal">
+<div class="package-head"><div class="icon">03</div><span class="package-tag">MVP triển khai</span></div><h3>AI Agent & Automation</h3><p>Dành cho doanh nghiệp muốn tự động hóa một quy trình thật trong marketing, sales hoặc vận hành.</p>
+<ul class="package-list"><li>Thiết kế workflow đầu vào/đầu ra</li><li>Xây AI Agent hoặc automation mẫu</li><li>Chuyển giao cách vận hành và tối ưu</li></ul>
+<a class="btn btn-secondary" href="#lien-he">Tư vấn MVP</a>
+</div>
+<div class="card reveal">
+<div class="package-head"><div class="icon">04</div><span class="package-tag">OPC System</span></div><h3>OPC Business OS</h3><p>Dành cho chuyên gia, nhà tư vấn và chủ doanh nghiệp nhỏ muốn vận hành tinh gọn bằng AI.</p>
+<ul class="package-list"><li>Chuẩn hóa sản phẩm, khách hàng, đơn hàng</li><li>AI hỗ trợ marketing, sales, chăm sóc</li><li>Dashboard theo dõi doanh thu và dòng tiền</li></ul>
+<a class="btn btn-secondary" href="#opc">Xem chi tiết gói OPC</a>
+</div>
+</div>
+</div>
+</section>
 <section class="section opc" id="opc">
 <div class="container">
 <div class="section-head reveal">
-<div class="eyebrow"><span class="dot"></span>OPC System</div>
+<div class="eyebrow"><span class="dot"></span>Gói 04 · OPC Business OS</div>
 <h2>OPC: Vận hành công ty tinh gọn bằng AI</h2>
 <p>OPC là mô hình công ty tinh gọn, nơi chủ doanh nghiệp hoặc người điều hành sử dụng AI, Automation và dữ liệu để quản lý sản phẩm/dịch vụ, marketing, bán hàng, khách hàng, vận hành và báo cáo hiệu quả với đội ngũ tối thiểu.</p>
 </div>
@@ -811,48 +770,18 @@ footer .copyright a{display:inline-block;padding:9px 0}
 </div>
 </div>
 </section>
-<section class="section" id="dich-vu">
-<div class="container">
-<div class="section-head reveal">
-<div class="eyebrow"><span class="dot"></span>Dịch vụ</div>
-<h2>4 gói triển khai theo mức độ sẵn sàng của doanh nghiệp</h2>
-<p>Bắt đầu nhỏ từ một bài toán rõ, đo hiệu quả bằng chỉ số cụ thể, sau đó mới mở rộng thành hệ thống AI Business.</p>
-</div>
-<div class="grid packages">
-<div class="card reveal">
-<div class="package-head"><div class="icon">01</div><span class="package-tag">30-60 phút</span></div><h3>AI Business Audit</h3><p>Dành cho doanh nghiệp muốn biết nên bắt đầu AI từ đâu trước khi đầu tư triển khai.</p>
-<ul class="package-list"><li>Bản đồ cơ hội AI theo phòng ban</li><li>1-3 use case ưu tiên</li><li>Khuyến nghị bước triển khai đầu tiên</li></ul>
-<a class="btn btn-secondary" href="#lien-he">Đăng ký Audit</a>
-</div>
-<div class="card reveal">
-<div class="package-head"><div class="icon">02</div><span class="package-tag">30-90 ngày</span></div><h3>AI Business Roadmap</h3><p>Dành cho CEO và đội ngũ quản lý cần một lộ trình AI bài bản, có phạm vi và chỉ số đo.</p>
-<ul class="package-list"><li>Danh sách workflow ưu tiên</li><li>Kiến trúc dữ liệu và công cụ</li><li>KPI triển khai theo giai đoạn</li></ul>
-<a class="btn btn-secondary" href="#lien-he">Tư vấn Roadmap</a>
-</div>
-<div class="card reveal">
-<div class="package-head"><div class="icon">03</div><span class="package-tag">MVP triển khai</span></div><h3>AI Agent & Automation</h3><p>Dành cho doanh nghiệp muốn tự động hóa một quy trình thật trong marketing, sales hoặc vận hành.</p>
-<ul class="package-list"><li>Thiết kế workflow đầu vào/đầu ra</li><li>Xây AI Agent hoặc automation mẫu</li><li>Chuyển giao cách vận hành và tối ưu</li></ul>
-<a class="btn btn-secondary" href="#lien-he">Tư vấn MVP</a>
-</div>
-<div class="card reveal">
-<div class="package-head"><div class="icon">04</div><span class="package-tag">OPC System</span></div><h3>OPC Business OS</h3><p>Dành cho chuyên gia, nhà tư vấn và chủ doanh nghiệp nhỏ muốn vận hành tinh gọn bằng AI.</p>
-<ul class="package-list"><li>Chuẩn hóa sản phẩm, khách hàng, đơn hàng</li><li>AI hỗ trợ marketing, sales, chăm sóc</li><li>Dashboard theo dõi doanh thu và dòng tiền</li></ul>
-<a class="btn btn-secondary" href="#lien-he">Tư vấn OPC</a>
-</div>
-</div>
-</div>
-</section>
-<section class="section solution" id="quy-trinh">
+<section class="section" id="quy-trinh">
 <div class="container">
 <div class="section-head reveal">
 <div class="eyebrow"><span class="dot"></span>Quy trình triển khai</div>
 <h2>Lộ trình triển khai trong 5 bước</h2>
+<p>Bắt đầu từ bài toán kinh doanh, sau đó thiết kế workflow, AI Agent và dashboard để đội ngũ dùng được trong công việc hằng ngày.</p>
 </div>
 <div class="grid steps">
-<div class="card reveal stagger-item" style="--delay:90ms"><div class="step-num">1</div><h3>Khảo sát bài toán</h3><p>Đánh giá mục tiêu kinh doanh, quy trình, dữ liệu và công cụ hiện có.</p></div>
+<div class="card reveal stagger-item" style="--delay:90ms"><div class="step-num">1</div><h3>Khảo sát bài toán</h3><p>Đánh giá mục tiêu kinh doanh, quy trình, dữ liệu và công cụ hiện có; xác định điểm nghẽn trong marketing, sales, vận hành, nhân sự và quản trị.</p></div>
 <div class="card reveal stagger-item" style="--delay:180ms"><div class="step-num">2</div><h3>Ưu tiên điểm nghẽn</h3><p>Tập trung vào bài toán tạo hiệu quả nhanh nhất như lead, nội dung, sales follow-up, báo cáo hoặc tri thức nội bộ.</p></div>
-<div class="card reveal stagger-item" style="--delay:270ms"><div class="step-num">3</div><h3>Thiết kế giải pháp</h3><p>Xây prompt, workflow, AI Agent, dashboard hoặc landing page mẫu.</p></div>
-<div class="card reveal stagger-item" style="--delay:360ms"><div class="step-num">4</div><h3>Chạy thử MVP</h3><p>Thử nghiệm trong phạm vi nhỏ, đo hiệu quả và điều chỉnh.</p></div>
+<div class="card reveal stagger-item" style="--delay:270ms"><div class="step-num">3</div><h3>Thiết kế workflow &amp; AI Agent</h3><p>Biến tác vụ lặp lại thành quy trình tự động bằng AI và công cụ no-code; xây trợ lý AI cho nội dung, bán hàng, chăm sóc lead, tra cứu tri thức và báo cáo.</p></div>
+<div class="card reveal stagger-item" style="--delay:360ms"><div class="step-num">4</div><h3>Chạy thử MVP, đo hiệu quả</h3><p>Thử nghiệm trong phạm vi nhỏ, theo dõi chỉ số lead, nội dung, doanh thu, vận hành, năng suất và điều chỉnh.</p></div>
 <div class="card reveal stagger-item" style="--delay:450ms"><div class="step-num">5</div><h3>Chuyển giao và nhân rộng</h3><p>Đào tạo đội ngũ, chuẩn hóa tài liệu, bàn giao workflow và tối ưu định kỳ.</p></div>
 </div>
 </div>
@@ -877,6 +806,18 @@ footer .copyright a{display:inline-block;padding:9px 0}
 <a class="btn btn-primary" href="#lien-he">Kết nối với chuyên gia</a>
 </div>
 </div>
+<div class="container commit-block">
+<div class="sub-head reveal">
+<span class="mini-label">Cách AIBIZ làm việc</span>
+<h3>Minh bạch từ buổi đầu tiên</h3>
+</div>
+<div class="grid layers">
+<div class="card reveal"><div class="icon">01</div><h3>Audit đầu tiên miễn phí</h3><p>Buổi Audit AI 30 phút giúp doanh nghiệp rõ điểm bắt đầu trước khi quyết định đầu tư.</p></div>
+<div class="card reveal"><div class="icon">02</div><h3>Bắt đầu nhỏ, đo được</h3><p>Bắt đầu từ 1-3 workflow có chỉ số theo dõi rõ ràng, chạy ổn mới mở rộng.</p></div>
+<div class="card reveal"><div class="icon">03</div><h3>Không ràng buộc công cụ</h3><p>Công cụ được chọn theo bài toán, ngân sách và hệ thống sẵn có của doanh nghiệp.</p></div>
+<div class="card reveal"><div class="icon">04</div><h3>Chuyển giao cho đội ngũ</h3><p>Bàn giao workflow, tài liệu và hướng dẫn để đội ngũ tự vận hành hằng ngày.</p></div>
+</div>
+</div>
 </section>
 <section class="section" id="faq">
 <div class="container">
@@ -898,7 +839,7 @@ footer .copyright a{display:inline-block;padding:9px 0}
 <section class="section lead-form" id="lien-he">
 <div class="container form-wrap">
 <div class="reveal">
-<div class="eyebrow"><span class="dot"></span>Audit AI miễn phí</div>
+<div class="eyebrow"><span class="dot"></span>Bắt đầu từ một workflow tạo kết quả</div>
 <h2 class="lead-form-title">Đăng ký Audit AI cho SME</h2>
 <p style="color:#3A4750;font-size:17px">Chia sẻ bài toán hiện tại để AIBIZ gợi ý điểm nên ứng dụng AI trước, workflow có thể tự động hóa và hướng triển khai trong 30-90 ngày.</p>
 <div class="zalo-contact-card reveal">
@@ -931,16 +872,6 @@ footer .copyright a{display:inline-block;padding:9px 0}
 </div>
 </div>
 </section>
-<section class="final-cta">
-<div class="container reveal">
-<h2>Bắt đầu từ một workflow tạo kết quả</h2>
-<p>Chọn đúng bài toán đầu tiên, thiết kế AI Agent phù hợp và đo hiệu quả bằng dashboard trước khi mở rộng ra toàn doanh nghiệp.</p>
-<div class="hero-actions" style="justify-content:center;margin-bottom:0">
-<a class="btn btn-primary" href="#lien-he">Đăng ký Audit AI</a>
-<a class="btn btn-secondary" href="#nhom-giai-phap">Xem giải pháp AI Business</a>
-</div>
-</div>
-</section>
 </main>
 <footer>
 <div class="container">
@@ -951,10 +882,10 @@ footer .copyright a{display:inline-block;padding:9px 0}
 </div>
 <div>
 <h4>Dịch vụ</h4>
-<a href="#nhom-giai-phap">AI Marketing</a>
-<a href="#nhom-giai-phap">AI Sales</a>
-<a href="#nhom-giai-phap">AI Automation</a>
-<a href="#nhom-giai-phap">AI HR</a>
+<a href="#giai-phap">AI Marketing</a>
+<a href="#giai-phap">AI Sales</a>
+<a href="#giai-phap">AI Automation</a>
+<a href="#giai-phap">AI HR</a>
 <a href="#opc">Gói OPC</a>
 </div>
 <div>
@@ -1144,37 +1075,6 @@ footer .copyright a{display:inline-block;padding:9px 0}
   window.addEventListener('scroll', syncUI, { passive:true });
   window.addEventListener('resize', syncUI);
 
-  const outcomeItems = Array.from(document.querySelectorAll('.outcome-strip .outcome-intro, .outcome-strip .outcome-card'));
-  const activateOutcome = (item, clientX, clientY) => {
-    outcomeItems.forEach(el => {
-      const active = el === item;
-      el.classList.toggle('is-active', active);
-      el.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-
-    const rect = item.getBoundingClientRect();
-    const ripple = document.createElement('span');
-    ripple.className = 'outcome-ripple';
-    ripple.style.setProperty('--ripple-x', ((clientX ?? (rect.left + rect.width / 2)) - rect.left) + 'px');
-    ripple.style.setProperty('--ripple-y', ((clientY ?? (rect.top + rect.height / 2)) - rect.top) + 'px');
-    item.appendChild(ripple);
-    ripple.addEventListener('animationend', () => ripple.remove(), { once:true });
-  };
-
-  outcomeItems.forEach((item, index) => {
-    item.classList.add('outcome-interactive');
-    item.setAttribute('role', 'button');
-    item.setAttribute('tabindex', '0');
-    item.setAttribute('aria-pressed', 'false');
-    item.setAttribute('aria-label', item.querySelector('h2,h3')?.textContent?.trim() || `Đầu ra audit ${index + 1}`);
-    item.addEventListener('click', event => activateOutcome(item, event.clientX, event.clientY));
-    item.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        activateOutcome(item);
-      }
-    });
-  });
 })();
 </script>
 </body>
