@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Checklist chọn workflow AI đầu tiên cho SME – AIBIZ</title>
+<!-- Nguồn của tai-lieu/checklist-chon-workflow-ai-dau-tien.pdf. In lại: xem README (mục Tài liệu miễn phí). -->
+<style>
+  @page { size: A4; margin: 15mm 15mm 16mm; }
+  :root { --navy:#12263F; --deep:#0B1A2C; --soft:#1E3A5A; --moss:#2F6B4F; --moss-l:#8DBFA3; --tint:#E6F0EA;
+          --ivory:#F4F2EC; --sand:#E9E6DC; --line:#D8D4C8; --ink:#1E2A2F; --muted:#55606A; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.3pt; line-height: 1.5; margin: 0;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3 { color: var(--navy); line-height: 1.22; margin: 0 0 6px; }
+  h2 { font-size: 18pt; letter-spacing: -.01em; }
+  h3 { font-size: 11.5pt; margin-top: 12px; }
+  p { margin: 0 0 7px; }
+  ul, ol { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .page { page-break-after: always; position: relative; min-height: 262mm; padding-bottom: 12mm; }
+  .cover { padding-bottom: 20mm; }
+  .page:last-child { page-break-after: auto; }
+  .kicker { color: var(--moss); font-weight: 700; font-size: 8.8pt; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 3px; }
+  .intro { color: var(--muted); margin-bottom: 10px; }
+  .note { background: var(--tint); border-left: 4px solid var(--moss); padding: 8px 12px; border-radius: 4px; margin: 8px 0; font-size: 9.7pt; }
+  .pfoot { position: absolute; left: 0; right: 0; bottom: 0; padding-top: 6px; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--muted); display: flex; justify-content: space-between; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 9.4pt; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 6px 7px; font-weight: 600; font-size: 9pt; }
+  td { border-bottom: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #FAF9F5; }
+  .c { text-align: center; }
+  .box { display: inline-block; width: 12px; height: 12px; border: 1.5px solid var(--navy); border-radius: 3px; vertical-align: -2px; }
+  .blank td { height: 32px; }
+  .num { display: inline-block; min-width: 22px; height: 20px; padding: 0 5px; border-radius: 6px; background: var(--moss); color: #fff; font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 20px; margin-right: 6px; }
+  /* Cover */
+  .cover { height: 266mm; background: linear-gradient(155deg, #0B1A2C 0%, #12263F 58%, #1E3A5A 100%); color: #fff; padding: 20mm 18mm; border-radius: 6px; position: relative; }
+  .cover .logo { background: #fff; display: inline-block; padding: 8px 14px; border-radius: 12px; }
+  .cover .logo img { height: 52px; display: block; }
+  .cover .kick { margin-top: 34mm; color: var(--moss-l); font-weight: 700; letter-spacing: 1.4px; font-size: 10pt; text-transform: uppercase; }
+  .cover h1 { color: #fff; font-size: 31pt; margin: 10px 0 14px; letter-spacing: -.02em; }
+  .cover h1 span { color: var(--moss-l); }
+  .cover .lead { font-size: 12.5pt; color: rgba(255,255,255,.86); max-width: 150mm; }
+  .cover ol { list-style: none; margin: 16mm 0 0; padding: 0; }
+  .cover li { padding: 8px 0 8px 36px; position: relative; font-size: 11.5pt; border-top: 1px solid rgba(141,191,163,.22); margin: 0; }
+  .cover li b { position: absolute; left: 0; color: var(--moss-l); }
+  .cover .foot { position: absolute; left: 18mm; right: 18mm; bottom: 15mm; font-size: 9.5pt; color: rgba(255,255,255,.72); display: flex; justify-content: space-between; }
+  /* Matrix */
+  .matrix { display: grid; grid-template-columns: 26px 1fr 1fr; grid-template-rows: 1fr 1fr 22px; gap: 6px; height: 74mm; margin: 8px 0 10px; }
+  .matrix .q { border-radius: 8px; padding: 9px 11px; font-size: 9.4pt; }
+  .matrix .q b { display: block; font-size: 10.5pt; margin-bottom: 2px; }
+  .q1 { background: var(--moss); color: #fff; } .q1 b { color: #fff; }
+  .q2 { background: var(--tint); } .q3 { background: var(--sand); } .q4 { background: #F1EFEA; color: var(--muted); }
+  .axis-y { grid-row: 1 / 3; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 8.8pt; font-weight: 700; color: var(--navy); }
+  .axis-x { grid-column: 2 / 4; text-align: center; font-size: 8.8pt; font-weight: 700; color: var(--navy); }
+  /* Workflow cards */
+  .wf { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .wf .card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; page-break-inside: avoid; }
+  .wf .dept { font-size: 8pt; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--moss); }
+  .wf h4 { margin: 2px 0 3px; font-size: 10.2pt; color: var(--navy); }
+  .wf p { margin: 0; font-size: 8.9pt; color: var(--muted); line-height: 1.42; }
+  .wf p b { color: var(--ink); }
+  /* Brief template */
+  .brief td:first-child { width: 30%; font-weight: 700; color: var(--navy); }
+  .brief td:last-child { color: #9AA1A8; font-style: italic; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .plan td:first-child { width: 17%; font-weight: 700; color: var(--navy); }
+  /* End */
+  .end-box { border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; background: var(--ivory); margin-top: 8px; }
+  .cta { display: inline-block; background: var(--moss); color: #fff; font-weight: 700; padding: 9px 18px; border-radius: 999px; text-decoration: none; margin-top: 4px; }
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .contact div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; }
+  .contact b { display: block; color: var(--navy); }
+  a { color: var(--moss); }
+</style>
+</head>
+<body>
+
+<!-- 1. BÌA -->
+<section class="page cover">
+  <div class="logo"><img src="../assets/logo-aibiz.webp" alt="AIBIZ"></div>
+  <div class="kick">Tài liệu miễn phí từ AIBIZ</div>
+  <h1>Checklist chọn <span>workflow AI đầu tiên</span> cho SME</h1>
+  <p class="lead">Dành cho CEO, chủ doanh nghiệp và trưởng bộ phận muốn ứng dụng AI nhưng chưa rõ nên bắt đầu từ đâu. Làm theo 6 phần dưới đây trong khoảng một buổi làm việc để chọn ra 1–3 workflow nên thử trước.</p>
+  <ol>
+    <li><b>01</b>10 câu tự đánh giá mức sẵn sàng</li>
+    <li><b>02</b>Liệt kê công việc lặp lại</li>
+    <li><b>03</b>Ma trận ưu tiên: tác động × độ dễ</li>
+    <li><b>04</b>12 workflow SME thường bắt đầu</li>
+    <li><b>05</b>Checklist sẵn sàng và mẫu đề bài 1 trang</li>
+    <li><b>06</b>Kế hoạch chạy thử 4 tuần và các lỗi nên tránh</li>
+  </ol>
+  <div class="foot"><span>aibiz.com.vn</span><span>AIBIZ – AI for Business Growth</span></div>
+</section>
+
+<!-- 2. TỰ ĐÁNH GIÁ -->
+<section class="page">
+  <div class="kicker">Phần 01</div>
+  <h2>10 câu tự đánh giá mức sẵn sàng</h2>
+  <p class="intro">Trả lời nhanh theo thực tế hiện tại, không theo mong muốn. Mỗi câu: <b>Có = 2 điểm</b>, <b>Một phần = 1</b>, <b>Chưa = 0</b>.</p>
+  <table>
+    <tr><th style="width:6%">#</th><th>Câu hỏi</th><th class="c" style="width:9%">Có</th><th class="c" style="width:11%">Một phần</th><th class="c" style="width:9%">Chưa</th></tr>
+    <tr><td>1</td><td>Ban lãnh đạo đã nêu rõ 1–2 mục tiêu kinh doanh muốn AI hỗ trợ (ví dụ: tăng lead, giảm thời gian báo cáo).</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>2</td><td>Có người phụ trách (dù kiêm nhiệm) dành được 2–4 giờ mỗi tuần cho việc thử nghiệm AI.</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>3</td><td>Các quy trình chính (bán hàng, chăm sóc khách, báo cáo…) đã được mô tả thành các bước, dù chỉ trên giấy.</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>4</td><td>Dữ liệu khách hàng, đơn hàng hoặc lead nằm tập trung ở một nơi (CRM, Google Sheet, phần mềm bán hàng).</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>5</td><td>Tài liệu nội bộ (chính sách, quy trình, FAQ, bảng giá) đã được lưu thành file và cập nhật.</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>6</td><td>Nhân sự đã dùng thử ChatGPT hoặc công cụ AI tương tự trong công việc.</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>7</td><td>Doanh nghiệp đã dùng công cụ trực tuyến (Google Workspace, Microsoft 365, Zalo OA, CRM…) hằng ngày.</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>8</td><td>Đã có quy định thông tin nào được và không được đưa vào công cụ AI (dữ liệu khách hàng, lương, hợp đồng).</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>9</td><td>Có ít nhất một chỉ số đang được theo dõi đều đặn (số lead, thời gian phản hồi, doanh thu theo tuần…).</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>10</td><td>Có ngân sách nhỏ cho công cụ hoặc tư vấn trong 1–3 tháng tới, chấp nhận chạy thử trước khi mở rộng.</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>
+  </table>
+  <p><b>Tổng điểm: ______ / 20</b></p>
+  <h3>Đọc kết quả (mang tính gợi ý)</h3>
+  <table>
+    <tr><th style="width:18%">Điểm</th><th>Nên làm gì tiếp</th></tr>
+    <tr><td><b>0–7</b></td><td><b>Chuẩn hóa trước.</b> Chọn một quy trình, viết lại các bước và gom dữ liệu về một nơi. Có thể thử AI ở việc cá nhân (soạn email, tóm tắt tài liệu) trong lúc chuẩn bị.</td></tr>
+    <tr><td><b>8–14</b></td><td><b>Sẵn sàng thử 1 workflow.</b> Làm tiếp Phần 02–03 để chọn đúng một việc, chạy thử 4 tuần theo Phần 06.</td></tr>
+    <tr><td><b>15–20</b></td><td><b>Có thể chạy 2–3 workflow.</b> Ưu tiên các việc nằm cùng một phễu (ví dụ: lead → chăm sóc → báo cáo) để kết quả cộng dồn.</td></tr>
+  </table>
+  <div class="note">Câu nào được 0 điểm thường là điểm nghẽn sẽ gặp khi triển khai. Ghi lại để xử lý song song, không cần đợi xong hết mới bắt đầu.</div>
+  <div class="pfoot"><span>Checklist chọn workflow AI đầu tiên cho SME</span><span>aibiz.com.vn · 2</span></div>
+</section>
+
+<!-- 3. LIỆT KÊ CÔNG VIỆC -->
+<section class="page">
+  <div class="kicker">Phần 02</div>
+  <h2>Liệt kê công việc lặp lại</h2>
+  <p class="intro">Workflow AI tốt nhất thường là việc <b>lặp lại nhiều lần, có quy tắc rõ và tốn thời gian của người giỏi</b>. Hỏi trưởng mỗi bộ phận: “Việc gì tuần nào cũng phải làm và mất nhiều thời gian nhất?”</p>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:27%">Công việc</th><th style="width:13%">Bộ phận</th><th style="width:12%">Ai làm</th><th style="width:12%">Bao lâu một lần</th><th style="width:12%">Mất bao lâu</th><th>Dữ liệu nằm ở đâu</th></tr>
+    <tr><td>VD</td><td style="color:#7A838B;font-style:italic">Tổng hợp báo cáo bán hàng tuần</td><td style="color:#7A838B;font-style:italic">Sales</td><td style="color:#7A838B;font-style:italic">Trưởng nhóm</td><td style="color:#7A838B;font-style:italic">Hằng tuần</td><td style="color:#7A838B;font-style:italic">3 giờ</td><td style="color:#7A838B;font-style:italic">Google Sheet + Zalo</td></tr>
+    <tr class="blank"><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td>9</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <h3>Dấu hiệu một việc phù hợp để giao cho AI</h3>
+  <div class="two">
+    <ul>
+      <li>Đầu vào là văn bản, biểu mẫu, bảng tính hoặc tin nhắn.</li>
+      <li>Có mẫu đầu ra lặp lại (email, báo cáo, kịch bản, bảng tổng hợp).</li>
+      <li>Người làm phải sao chép, dán, gõ lại thông tin giữa nhiều nơi.</li>
+    </ul>
+    <ul>
+      <li>Sai sót nhỏ có thể sửa được trước khi gửi ra ngoài.</li>
+      <li>Có thể giữ một người duyệt ở bước cuối.</li>
+      <li>Kết quả đo được bằng thời gian, số lượng hoặc tốc độ phản hồi.</li>
+    </ul>
+  </div>
+  <div class="note"><b>Chưa nên chọn làm việc đầu tiên:</b> việc cần phán đoán phức tạp, ảnh hưởng pháp lý hoặc tài chính lớn, hoặc phụ thuộc dữ liệu chưa có.</div>
+  <div class="pfoot"><span>Checklist chọn workflow AI đầu tiên cho SME</span><span>aibiz.com.vn · 3</span></div>
+</section>
+
+<!-- 4. MA TRẬN -->
+<section class="page">
+  <div class="kicker">Phần 03</div>
+  <h2>Ma trận ưu tiên: tác động × độ dễ</h2>
+  <p class="intro">Chấm điểm từng việc ở Phần 02 theo hai tiêu chí, mỗi tiêu chí từ 1 (thấp) đến 5 (cao), rồi đặt vào ma trận.</p>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">Tác động (1–5)</h3>
+      <ul>
+        <li>Tiết kiệm nhiều giờ làm mỗi tuần</li>
+        <li>Ảnh hưởng trực tiếp tới lead, doanh thu hoặc trải nghiệm khách hàng</li>
+        <li>Giải phóng thời gian của người giỏi, quản lý</li>
+        <li>Giảm lỗi, giảm chậm trễ đang gây phàn nàn</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Độ dễ (1–5)</h3>
+      <ul>
+        <li>Dữ liệu đầu vào đã có sẵn và tương đối sạch</li>
+        <li>Các bước đã rõ, ít ngoại lệ</li>
+        <li>Rủi ro thấp nếu AI làm sai (có người duyệt)</li>
+        <li>Làm được bằng công cụ đang dùng hoặc no-code</li>
+      </ul>
+    </div>
+  </div>
+  <div class="matrix">
+    <div class="axis-y">TÁC ĐỘNG ↑</div>
+    <div class="q q2"><b>Lên kế hoạch</b>Tác động cao, khó làm. Chuẩn bị dữ liệu/quy trình, đưa vào giai đoạn 2.</div>
+    <div class="q q1"><b>Làm ngay</b>Tác động cao, dễ làm. Ứng viên số một cho workflow đầu tiên.</div>
+    <div class="q q4"><b>Bỏ qua lúc này</b>Tác động thấp, khó làm. Xem lại sau 3–6 tháng.</div>
+    <div class="q q3"><b>Làm nhanh nếu rảnh</b>Tác động thấp, dễ làm. Phù hợp để đội ngũ làm quen với AI.</div>
+    <div class="axis-x">ĐỘ DỄ →</div>
+  </div>
+  <table>
+    <tr><th style="width:40%">Công việc (từ Phần 02)</th><th class="c" style="width:13%">Tác động</th><th class="c" style="width:13%">Độ dễ</th><th class="c" style="width:14%">Tổng</th><th>Ô trong ma trận</th></tr>
+    <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="note"><b>Quy tắc chọn:</b> lấy 1–3 việc ở ô “Làm ngay” có tổng điểm cao nhất. Nếu bằng điểm, chọn việc mà lãnh đạo nhìn thấy kết quả rõ nhất trong 4 tuần.</div>
+  <div class="pfoot"><span>Checklist chọn workflow AI đầu tiên cho SME</span><span>aibiz.com.vn · 4</span></div>
+</section>
+
+<!-- 5. 12 WORKFLOW -->
+<section class="page">
+  <div class="kicker">Phần 04</div>
+  <h2>12 workflow SME thường bắt đầu</h2>
+  <p class="intro">Gợi ý để đối chiếu với danh sách của anh/chị. Mỗi workflow ghi đầu vào → đầu ra và dấu hiệu nên chọn.</p>
+  <div class="wf">
+    <div class="card"><div class="dept">Marketing</div><h4>Lên lịch và soạn nội dung theo chủ đề</h4><p><b>Vào:</b> sản phẩm, chân dung khách, chủ đề tháng → <b>Ra:</b> lịch đăng và bản nháp bài viết, kịch bản video ngắn.<br><b>Nên chọn khi:</b> đăng bài không đều vì thiếu người viết.</p></div>
+    <div class="card"><div class="dept">Marketing</div><h4>Tái sử dụng một nội dung cho nhiều kênh</h4><p><b>Vào:</b> một bài dài, video hoặc buổi chia sẻ → <b>Ra:</b> bài Facebook, LinkedIn, email, mô tả video.<br><b>Nên chọn khi:</b> đã có nội dung gốc nhưng ít được khai thác.</p></div>
+    <div class="card"><div class="dept">Sales</div><h4>Phân loại và chấm điểm lead</h4><p><b>Vào:</b> lead từ form, quảng cáo, Zalo → <b>Ra:</b> nhóm ưu tiên, ghi chú nhu cầu, người phụ trách.<br><b>Nên chọn khi:</b> lead nhiều nhưng phản hồi chậm hoặc bỏ sót.</p></div>
+    <div class="card"><div class="dept">Sales</div><h4>Nhắc follow-up và soạn tin chăm sóc</h4><p><b>Vào:</b> lịch sử trao đổi, giai đoạn khách → <b>Ra:</b> nhắc việc theo lịch, bản nháp tin nhắn cá nhân hóa.<br><b>Nên chọn khi:</b> khách “nguội” vì không ai nhắc lại.</p></div>
+    <div class="card"><div class="dept">Chăm sóc khách hàng</div><h4>Trợ lý trả lời câu hỏi thường gặp</h4><p><b>Vào:</b> FAQ, chính sách, bảng giá → <b>Ra:</b> câu trả lời gợi ý cho nhân viên duyệt rồi gửi.<br><b>Nên chọn khi:</b> nhiều câu hỏi lặp lại mỗi ngày.</p></div>
+    <div class="card"><div class="dept">Chăm sóc khách hàng</div><h4>Tổng hợp phản hồi và khiếu nại</h4><p><b>Vào:</b> tin nhắn, đánh giá, ghi chú cuộc gọi → <b>Ra:</b> bảng phân loại vấn đề, mức độ, đề xuất xử lý.<br><b>Nên chọn khi:</b> phản hồi nằm rải rác, không ai tổng hợp.</p></div>
+    <div class="card"><div class="dept">Vận hành</div><h4>Báo cáo định kỳ tự động</h4><p><b>Vào:</b> số liệu từ Sheet, phần mềm bán hàng → <b>Ra:</b> báo cáo tuần có nhận xét chính và việc cần làm.<br><b>Nên chọn khi:</b> quản lý mất hàng giờ mỗi tuần để gom số.</p></div>
+    <div class="card"><div class="dept">Vận hành</div><h4>Chuyển dữ liệu giữa form, email, Sheet, CRM</h4><p><b>Vào:</b> form đăng ký, đơn hàng, email → <b>Ra:</b> dữ liệu tự ghi vào đúng nơi, thông báo cho người phụ trách.<br><b>Nên chọn khi:</b> nhân viên đang sao chép tay giữa các hệ thống.</p></div>
+    <div class="card"><div class="dept">Nhân sự</div><h4>Sàng lọc hồ sơ ứng viên ban đầu</h4><p><b>Vào:</b> mô tả công việc, CV → <b>Ra:</b> bảng so khớp tiêu chí, câu hỏi phỏng vấn gợi ý.<br><b>Nên chọn khi:</b> tuyển nhiều vị trí, ít người lọc hồ sơ.</p></div>
+    <div class="card"><div class="dept">Nhân sự</div><h4>Hỏi đáp chính sách và onboarding</h4><p><b>Vào:</b> sổ tay nhân viên, quy trình → <b>Ra:</b> trợ lý trả lời câu hỏi nội bộ, checklist cho người mới.<br><b>Nên chọn khi:</b> HR trả lời đi trả lời lại cùng câu hỏi.</p></div>
+    <div class="card"><div class="dept">Tri thức nội bộ</div><h4>Kho tri thức tra cứu được</h4><p><b>Vào:</b> tài liệu, quy trình, mẫu biểu → <b>Ra:</b> trợ lý tìm và tóm tắt đúng tài liệu khi được hỏi.<br><b>Nên chọn khi:</b> kiến thức nằm trong đầu vài người chủ chốt.</p></div>
+    <div class="card"><div class="dept">Quản trị</div><h4>Dashboard chỉ số điều hành</h4><p><b>Vào:</b> dữ liệu marketing, sales, vận hành → <b>Ra:</b> một bảng điều hành với vài chỉ số chính, cập nhật định kỳ.<br><b>Nên chọn khi:</b> lãnh đạo phải hỏi từng bộ phận mới biết tình hình.</p></div>
+  </div>
+  <div class="pfoot"><span>Checklist chọn workflow AI đầu tiên cho SME</span><span>aibiz.com.vn · 5</span></div>
+</section>
+
+<!-- 6. SẴN SÀNG + ĐỀ BÀI -->
+<section class="page">
+  <div class="kicker">Phần 05</div>
+  <h2>Checklist sẵn sàng và mẫu đề bài 1 trang</h2>
+  <p class="intro">Trước khi bắt tay làm workflow đã chọn, tick đủ các ô dưới đây.</p>
+  <table>
+    <tr><th style="width:6%"></th><th style="width:20%">Nhóm</th><th>Điều kiện</th></tr>
+    <tr><td class="c"><span class="box"></span></td><td><b>Mục tiêu</b></td><td>Viết được một câu: “Sau 4 tuần, workflow này giúp ___ giảm/tăng ___”.</td></tr>
+    <tr><td class="c"><span class="box"></span></td><td><b>Người phụ trách</b></td><td>Có một người chịu trách nhiệm chính và một người dùng thật tham gia chạy thử.</td></tr>
+    <tr><td class="c"><span class="box"></span></td><td><b>Dữ liệu</b></td><td>Đã gom được 10–20 ví dụ đầu vào thật và đầu ra mong muốn để làm mẫu.</td></tr>
+    <tr><td class="c"><span class="box"></span></td><td><b>Quy trình</b></td><td>Đã vẽ các bước hiện tại và đánh dấu bước nào giao cho AI, bước nào người duyệt.</td></tr>
+    <tr><td class="c"><span class="box"></span></td><td><b>Công cụ</b></td><td>Đã chọn công cụ (ưu tiên công cụ đang dùng) và có tài khoản cho người chạy thử.</td></tr>
+    <tr><td class="c"><span class="box"></span></td><td><b>Bảo mật</b></td><td>Đã thống nhất thông tin nào không đưa vào AI; dữ liệu nhạy cảm được ẩn hoặc tách riêng.</td></tr>
+    <tr><td class="c"><span class="box"></span></td><td><b>Đo lường</b></td><td>Đã ghi lại số liệu “trước khi làm” (thời gian, số lượng, tốc độ) để so sánh.</td></tr>
+  </table>
+  <h3>Mẫu đề bài workflow (điền trên 1 trang)</h3>
+  <table class="brief">
+    <tr><th>Mục</th><th>Nội dung</th></tr>
+    <tr><td>Tên workflow</td><td>VD: Phân loại lead từ form website</td></tr>
+    <tr><td>Mục tiêu đo được</td><td>VD: lead được phản hồi trong ngày làm việc</td></tr>
+    <tr><td>Người dùng chính</td><td>Ai sẽ dùng kết quả hằng ngày</td></tr>
+    <tr><td>Đầu vào</td><td>Dữ liệu gì, lấy từ đâu, định dạng nào</td></tr>
+    <tr><td>Các bước</td><td>1. … 2. … 3. … (đánh dấu bước AI làm)</td></tr>
+    <tr><td>Đầu ra</td><td>Mẫu kết quả mong muốn, gửi tới đâu</td></tr>
+    <tr><td>Người duyệt</td><td>Ai kiểm tra trước khi kết quả ra ngoài</td></tr>
+    <tr><td>Chỉ số theo dõi</td><td>Thời gian tiết kiệm, số lượng xử lý, tỷ lệ phải sửa</td></tr>
+    <tr><td>Rủi ro và cách xử lý</td><td>AI trả lời sai, thiếu dữ liệu, lộ thông tin…</td></tr>
+  </table>
+  <div class="pfoot"><span>Checklist chọn workflow AI đầu tiên cho SME</span><span>aibiz.com.vn · 6</span></div>
+</section>
+
+<!-- 7. CHẠY THỬ + LỖI -->
+<section class="page">
+  <div class="kicker">Phần 06</div>
+  <h2>Kế hoạch chạy thử 4 tuần</h2>
+  <p class="intro">Chạy nhỏ, đo thật, rồi mới quyết định mở rộng.</p>
+  <table class="plan">
+    <tr><th>Tuần</th><th>Việc cần làm</th><th style="width:30%">Kết quả cuối tuần</th></tr>
+    <tr><td>Tuần 1<br>Chuẩn bị</td><td>Hoàn thiện đề bài 1 trang, gom ví dụ mẫu, dựng phiên bản đầu (prompt, automation hoặc trợ lý AI).</td><td>Workflow chạy được với dữ liệu mẫu.</td></tr>
+    <tr><td>Tuần 2<br>Chạy thử</td><td>Một nhóm nhỏ dùng trong công việc thật, người duyệt kiểm tra mọi kết quả, ghi lại lỗi.</td><td>Danh sách lỗi và chỗ cần sửa.</td></tr>
+    <tr><td>Tuần 3<br>Điều chỉnh</td><td>Sửa prompt, bổ sung dữ liệu, thêm quy tắc; bắt đầu đo các chỉ số đã chọn.</td><td>Số liệu so với “trước khi làm”.</td></tr>
+    <tr><td>Tuần 4<br>Quyết định</td><td>Đánh giá với lãnh đạo: giữ, mở rộng, điều chỉnh tiếp hay dừng. Viết hướng dẫn sử dụng ngắn.</td><td>Quyết định rõ ràng và bước tiếp theo.</td></tr>
+  </table>
+  <h3>7 lỗi thường gặp khi bắt đầu AI</h3>
+  <ol style="list-style:none;padding-left:0">
+    <li><span class="num">1</span><b>Chọn công cụ trước, bài toán sau.</b> Bắt đầu từ việc cần giải quyết, công cụ chọn sau.</li>
+    <li><span class="num">2</span><b>Làm nhiều việc cùng lúc.</b> Dàn trải khiến không việc nào đủ tốt để đội ngũ tin dùng.</li>
+    <li><span class="num">3</span><b>Không có số liệu “trước khi làm”.</b> Không đo được thì khó chứng minh hiệu quả.</li>
+    <li><span class="num">4</span><b>Bỏ người duyệt quá sớm.</b> Giữ người kiểm tra cho đến khi tỷ lệ phải sửa đủ thấp.</li>
+    <li><span class="num">5</span><b>Đưa dữ liệu nhạy cảm vào AI tùy tiện.</b> Cần quy định rõ trước khi mở rộng.</li>
+    <li><span class="num">6</span><b>Không có người phụ trách.</b> Workflow không ai chăm sẽ dừng sau vài tuần.</li>
+    <li><span class="num">7</span><b>Không hướng dẫn đội ngũ.</b> Người dùng cần biết khi nào dùng, dùng thế nào và báo lỗi ở đâu.</li>
+  </ol>
+  <div class="note">Mẹo: ghi lại mọi trường hợp AI làm sai trong tuần 2–3. Đây là nguồn tốt nhất để cải thiện prompt và quy tắc.</div>
+  <div class="pfoot"><span>Checklist chọn workflow AI đầu tiên cho SME</span><span>aibiz.com.vn · 7</span></div>
+</section>
+
+<!-- 8. BƯỚC TIẾP THEO -->
+<section class="page">
+  <div class="kicker">Bước tiếp theo</div>
+  <h2>Cần người cùng chọn đúng điểm bắt đầu?</h2>
+  <p class="intro">Nếu sau khi làm checklist anh/chị vẫn phân vân giữa nhiều workflow, hoặc chưa rõ dữ liệu và công cụ nên dùng, AIBIZ có buổi <b>Audit AI 30 phút miễn phí</b> cho doanh nghiệp SME.</p>
+  <div class="end-box">
+    <h3 style="margin-top:0">Sau buổi Audit AI, anh/chị nhận được</h3>
+    <ul>
+      <li><b>Bản đồ cơ hội AI</b> trong marketing, sales, chăm sóc khách hàng, vận hành, nhân sự và tri thức nội bộ.</li>
+      <li><b>1–3 use case ưu tiên</b> có khả năng tạo hiệu quả nhanh nhất, tránh triển khai dàn trải.</li>
+      <li><b>Roadmap 30–90 ngày</b>: lộ trình MVP, công cụ nên dùng, dữ liệu cần chuẩn bị và chỉ số theo dõi.</li>
+      <li><b>Khuyến nghị triển khai</b>: nên đào tạo đội ngũ, xây AI Agent, tự động hóa workflow hay dựng dashboard trước.</li>
+    </ul>
+    <p style="margin-top:8px"><b>Mang theo khi tham gia:</b> kết quả Phần 01 (điểm tự đánh giá) và danh sách ở Phần 02–03. Buổi audit sẽ đi nhanh và sát hơn.</p>
+    <a class="cta" href="https://aibiz.com.vn/#lien-he">Đăng ký Audit AI tại aibiz.com.vn</a>
+  </div>
+  <div class="contact">
+    <div><b>Website</b><a href="https://aibiz.com.vn">aibiz.com.vn</a></div>
+    <div><b>Điện thoại / Zalo</b><a href="https://zalo.me/0983423822">098 342 3822</a></div>
+  </div>
+  <h3 style="margin-top:18px">Về AIBIZ</h3>
+  <p>AIBIZ – AI for Business Growth: đào tạo, tư vấn và triển khai AI ứng dụng cho doanh nghiệp SME. Chuyên gia đồng hành: <b>Ngô Phú Mạnh</b>, gần 20 năm kinh nghiệm quản trị nhân sự, đào tạo, phát triển tổ chức, tái cấu trúc và hệ thống hóa doanh nghiệp.</p>
+  <p style="color:var(--muted);font-size:9pt;margin-top:14px">Tài liệu dùng cho mục đích tham khảo. Thang điểm và gợi ý trong tài liệu mang tính định hướng; kết quả thực tế phụ thuộc vào quy trình, dữ liệu và đội ngũ của từng doanh nghiệp. Được phép chia sẻ nguyên văn, vui lòng giữ nguồn aibiz.com.vn.</p>
+  <div class="pfoot"><span>Checklist chọn workflow AI đầu tiên cho SME</span><span>aibiz.com.vn · 8</span></div>
+</section>
+
+</body>
+</html>
