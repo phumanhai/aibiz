@@ -538,6 +538,13 @@ footer .footer-logo + p{margin-top:2px !important}
 @keyframes fabWave{0%{transform:scale(1);opacity:.75}80%,100%{transform:scale(1.7);opacity:0}}
 @media (max-width:768px){.fab-stack{right:16px;bottom:18px;gap:14px}.fab{width:54px;height:54px}.fab-label{display:none}}
 @media (prefers-reduced-motion:reduce){.fab:before{animation:none;opacity:0}.fab{transition:none}}
+/* Thẻ tài liệu miễn phí 2026-12-04 */
+.guide-card{margin-top:18px;padding:22px;border-radius:24px;background:#12263F;color:#F4F2EC;box-shadow:0 18px 40px rgba(11,26,44,.18)}
+.guide-card .mini-label{display:inline-flex;padding:6px 12px;border-radius:999px;background:rgba(141,191,163,.18);color:#8DBFA3;font-weight:800;font-size:13px}
+.guide-card h3{margin:10px 0 8px;color:#fff;font-size:22px;line-height:1.2}
+.guide-card p{margin:0 0 14px;color:#D8D4C8;line-height:1.6}
+.guide-card .btn{background:#fff !important;color:#12263F !important;border:0 !important}
+.notice .guide-link{color:#2F6B4F;font-weight:700;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -852,6 +859,12 @@ footer .footer-logo + p{margin-top:2px !important}
 <div class="eyebrow"><span class="dot"></span>Bắt đầu từ một workflow tạo kết quả</div>
 <h2 class="lead-form-title">Đăng ký Audit AI cho SME</h2>
 <p style="color:#3A4750;font-size:17px">Chia sẻ bài toán hiện tại để AIBIZ gợi ý điểm nên ứng dụng AI trước, workflow có thể tự động hóa và hướng triển khai trong 30-90 ngày.</p>
+<div class="guide-card reveal" id="tai-lieu">
+<span class="mini-label">Tài liệu miễn phí</span>
+<h3>Checklist chọn workflow AI đầu tiên cho SME</h3>
+<p>8 trang, tự làm trong một buổi: tự đánh giá mức sẵn sàng, ma trận ưu tiên, 12 workflow SME thường bắt đầu và kế hoạch chạy thử 4 tuần.</p>
+<button type="button" class="btn btn-secondary" id="guideBtn">Nhận checklist qua email</button>
+</div>
 <div class="zalo-contact-card reveal">
 <h3>Trao đổi nhanh qua Zalo</h3>
 <p>Phù hợp khi anh/chị muốn gửi nhanh bài toán AI Marketing, AI Sales, AI Automation, AI HR hoặc mô hình OPC trước khi đặt lịch audit.</p>
@@ -876,8 +889,9 @@ footer .footer-logo + p{margin-top:2px !important}
 <div class="field full"><label for="f-message">Nội dung cần tư vấn</label><textarea id="f-message" name="message" placeholder="Mô tả ngắn bài toán doanh nghiệp đang quan tâm" rows="4" maxlength="2000"></textarea></div>
 <div class="hp-field" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"/></div>
 <input type="hidden" name="utm_source"/><input type="hidden" name="utm_medium"/><input type="hidden" name="utm_campaign"/><input type="hidden" name="referrer"/>
-<div class="field full consent"><label class="consent-check"><input type="checkbox" name="consent" value="yes" required/> <span>Tôi đồng ý để AIBIZ sử dụng thông tin trên nhằm liên hệ tư vấn, theo <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a>. *</span></label></div>
-<div class="field full"><button class="btn btn-primary" type="submit">Gửi đăng ký Audit AI</button><div class="notice" id="formNotice" role="status" aria-live="polite"></div></div>
+<div class="field full consent"><label class="consent-check"><input type="checkbox" name="guide" value="checklist" id="f-guide"/> <span>Gửi tôi tài liệu miễn phí <b>Checklist chọn workflow AI đầu tiên cho SME</b> (PDF) qua email.</span></label></div>
+<div class="field full consent"><label class="consent-check"><input type="checkbox" name="consent" value="yes" required/> <span>Tôi đồng ý để AIBIZ sử dụng thông tin trên nhằm liên hệ tư vấn và gửi tài liệu đã đăng ký, theo <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a>. *</span></label></div>
+<div class="field full"><button class="btn btn-primary" type="submit">Gửi đăng ký</button><div class="notice" id="formNotice" role="status" aria-live="polite"></div></div>
 </form>
 </div>
 </div>
@@ -909,6 +923,7 @@ footer .footer-logo + p{margin-top:2px !important}
 <h4>Bắt đầu</h4>
 <a href="#lien-he">Đăng ký Audit AI</a>
 <a href="#audit-ai">Xem đầu ra buổi audit</a>
+<a href="#tai-lieu">Tài liệu miễn phí</a>
 </div>
 </div>
 <div class="copyright">© 2026 AIBIZ. All rights reserved. · <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></div>
@@ -968,6 +983,14 @@ footer .footer-logo + p{margin-top:2px !important}
       Object.keys(saved).forEach(k => { if(form.elements[k]) form.elements[k].value = saved[k]; });
     })();
 
+    document.getElementById('guideBtn')?.addEventListener('click', () => {
+      const f = document.getElementById('leadForm');
+      if(!f) return;
+      f.elements.guide.checked = true;
+      f.elements.email.scrollIntoView({ behavior:'smooth', block:'center' });
+      setTimeout(() => f.elements.email.focus({ preventScroll:true }), 350);
+    });
+
     let leadSending = false;
     document.getElementById('leadForm')?.addEventListener('submit', async function(e){
       e.preventDefault();
@@ -981,13 +1004,15 @@ footer .footer-logo + p{margin-top:2px !important}
       if(leadSending) return;
 
       // Kiểm tra dữ liệu trước khi gửi
-      const nameEl = form.elements.name, phoneEl = form.elements.phone, emailEl = form.elements.email, consentEl = form.elements.consent;
-      nameEl.value = nameEl.value.trim(); phoneEl.value = phoneEl.value.trim(); emailEl.value = emailEl.value.trim();
+      const el = form.elements;
+      ['name','phone','email','company','title'].forEach(k => { el[k].value = el[k].value.trim(); });
+      const wantGuide = el.guide.checked;
       let problem = '', focusEl = null;
-      if(nameEl.value.length < 2){ problem = 'Vui lòng nhập họ và tên.'; focusEl = nameEl; }
-      else if(!/^(\+84|0)[0-9 .]{8,13}$/.test(phoneEl.value) || phoneEl.value.replace(/\D/g,'').length < 9){ problem = 'Số điện thoại chưa đúng. Vui lòng nhập số bắt đầu bằng 0 hoặc +84.'; focusEl = phoneEl; }
-      else if(emailEl.value && !emailEl.checkValidity()){ problem = 'Email chưa đúng định dạng.'; focusEl = emailEl; }
-      else if(!consentEl.checked){ problem = 'Vui lòng tick đồng ý để AIBIZ có thể liên hệ tư vấn.'; focusEl = consentEl; }
+      if(el.name.value.length < 2){ problem = 'Vui lòng nhập họ và tên.'; focusEl = el.name; }
+      else if(!/^(\+84|0)[0-9 .]{8,13}$/.test(el.phone.value) || el.phone.value.replace(/\D/g,'').length < 9){ problem = 'Số điện thoại chưa đúng. Vui lòng nhập số bắt đầu bằng 0 hoặc +84.'; focusEl = el.phone; }
+      else if(wantGuide && !el.email.value){ problem = 'Vui lòng nhập email để AIBIZ gửi tài liệu.'; focusEl = el.email; }
+      else if(el.email.value && !el.email.checkValidity()){ problem = 'Email chưa đúng định dạng.'; focusEl = el.email; }
+      else if(!el.consent.checked){ problem = 'Vui lòng tick đồng ý để AIBIZ có thể liên hệ và gửi tài liệu.'; focusEl = el.consent; }
       if(problem){
         notice.textContent = problem;
         notice.classList.add('error');
@@ -996,43 +1021,56 @@ footer .footer-logo + p{margin-top:2px !important}
       }
 
       // Ô bẫy chống spam: người thật không nhìn thấy nên luôn để trống
-      if(form.elements.website.value){
+      if(el.website.value){
         notice.textContent = 'Cảm ơn anh/chị đã đăng ký.';
         form.reset();
         return;
       }
 
-      const data = new FormData(form);
-      data.delete('website');
-
       if(!GOOGLE_SCRIPT_URL){
-        notice.textContent = 'Form chưa được kết nối Google Sheet. Vui lòng cấu hình GOOGLE_SCRIPT_URL trong index.html.';
+        notice.textContent = 'Form chưa được kết nối. Vui lòng liên hệ AIBIZ qua số 098 342 3822.';
         notice.classList.add('error');
         return;
       }
 
-      data.append('submittedAt', new Date().toISOString());
-      data.append('pageUrl', window.location.href);
+      const data = {
+        name: el.name.value, company: el.company.value, title: el.title.value, phone: el.phone.value,
+        email: el.email.value, need: el.need.value, source: el.source.value, message: el.message.value.trim(),
+        guide: wantGuide ? 'checklist' : '', consent: 'yes',
+        utm_source: el.utm_source.value, utm_medium: el.utm_medium.value, utm_campaign: el.utm_campaign.value,
+        referrer: el.referrer.value, pageUrl: location.href, submittedAt: new Date().toISOString()
+      };
 
       leadSending = true;
       submitButton.disabled = true;
       submitButton.textContent = 'Đang gửi...';
+      notice.textContent = '';
 
       try{
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: data
-        });
-        notice.textContent = 'Cảm ơn anh/chị đã đăng ký. AIBIZ đã nhận thông tin và sẽ liên hệ lại để xác nhận lịch audit.';
+        // text/plain để tránh preflight CORS; Apps Script trả JSON {ok, guide}
+        const res = await fetch(GOOGLE_SCRIPT_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+        let result = {};
+        try{ result = await res.json(); }catch(_){ result = { ok:false }; }
+        if(!res.ok || result.ok === false) throw new Error('bad_response');
+
+        notice.textContent = 'Cảm ơn anh/chị đã đăng ký. AIBIZ đã nhận thông tin và sẽ liên hệ lại sớm. ';
+        if(wantGuide){
+          if(result.guide) notice.append('Checklist đã được gửi tới email anh/chị (kiểm tra cả thư mục Quảng cáo/Spam). ');
+          notice.append('Tải ngay: ');
+          const link = document.createElement('a');
+          link.href = 'tai-lieu/checklist-chon-workflow-ai-dau-tien.pdf';
+          link.target = '_blank'; link.rel = 'noopener'; link.className = 'guide-link';
+          link.textContent = 'Checklist chọn workflow AI đầu tiên (PDF)';
+          notice.append(link, '.');
+        }
         form.reset();
       }catch(error){
-        notice.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ AIBIZ qua số 098 342 3822.';
+        notice.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ AIBIZ qua Zalo/điện thoại 098 342 3822.';
         notice.classList.add('error');
       }finally{
         leadSending = false;
         submitButton.disabled = false;
-        submitButton.textContent = 'Gửi đăng ký Audit AI';
+        submitButton.textContent = 'Gửi đăng ký';
       }
     });
   </script>

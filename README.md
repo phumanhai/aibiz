@@ -5,7 +5,8 @@ Landing page tinh cho AIBIZ - AI for Business Growth. Trang duoc toi uu theo huo
 ## Cau truc du an
 
 - `index.html` - trang landing page chinh, gom HTML/CSS/JS noi bo.
-- `google-apps-script.gs` - Google Apps Script nhan lead tu form va ghi vao Google Sheet.
+- `google-apps-script-aibiz-leads.gs` - Google Apps Script nhan lead: ghi Google Sheet, email bao lead, tu gui tai lieu mien phi.
+- `tai-lieu/` - tai lieu mien phi (PDF) gui cho nguoi dang ky; nguon HTML o `_src/`.
 - `assets/` - toan bo logo, anh minh hoa va QR Zalo dang duoc trang su dung.
 
 ## Asset dang duoc su dung
@@ -44,34 +45,34 @@ Thu muc `assets/` hien chi giu cac file dang duoc `index.html` tham chieu:
 - QR Zalo dang dung: `assets/zalo-qr.png`.
 - Website hien thi tren footer: `www.aibiz.com.vn`.
 
-## Form lead va Google Sheet
+## Form đăng ký & tài liệu miễn phí
 
-Form trong `index.html` gui du lieu qua Google Apps Script Web App bang bien:
+Form `#leadForm` gửi JSON (Content-Type `text/plain`) tới Apps Script Web App ở biến `GOOGLE_SCRIPT_URL` trong `index.html`
+và đọc phản hồi `{ ok, guide }`. Người đăng ký tick "Gửi tôi tài liệu miễn phí" + điền email sẽ được script tự gửi link PDF;
+trang cũng hiện link tải ngay.
 
-```js
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/.../exec';
+**Cài Apps Script (một lần):**
+
+1. Tạo Google Sheet mới tên `AIBIZ Leads` bằng tài khoản muốn nhận lead.
+2. Trong Sheet: Tiện ích mở rộng -> Apps Script. Xóa code mẫu, dán toàn bộ `google-apps-script-aibiz-leads.gs`, bấm Lưu.
+3. Triển khai -> Tùy chọn triển khai mới -> Loại: Ứng dụng web. Thực thi với tư cách: Tôi. Người có quyền truy cập: Bất kỳ ai.
+4. Bấm Triển khai, cấp quyền (Sheet + gửi email). Sao chép URL Ứng dụng web (đuôi `/exec`).
+5. Thay URL đó vào `const GOOGLE_SCRIPT_URL` trong `index.html`.
+
+Email báo lead gửi về chính tài khoản Google sở hữu script (biến `NOTIFY_EMAIL` để trống).
+Sửa script sau này: Triển khai -> Quản lý các lần triển khai -> sửa -> Phiên bản mới -> Triển khai (giữ nguyên URL).
+
+**Thêm tài liệu mới:** in PDF vào `tai-lieu/`, thêm một mục vào `GUIDES` trong script và thêm lựa chọn trên form.
+
+**In lại PDF checklist** (Windows, từ thư mục repo):
+
+```powershell
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer --allow-file-access-from-files "--print-to-pdf=$PWD	ai-lieu\checklist-chon-workflow-ai-dau-tien.pdf" "file:///$($PWD -replace '\','/')/_src/checklist-workflow-ai.html"
 ```
-
-Neu can ket noi lai voi Google Sheet khac:
-
-1. Tao Google Sheet moi bang tai khoan muon nhan lead.
-2. Trong Google Sheet, chon Extensions -> Apps Script.
-3. Xoa noi dung mac dinh, dan toan bo ma trong `google-apps-script.gs`.
-4. Bam Save.
-5. Bam Deploy -> New deployment.
-6. Chon type la Web app.
-7. Execute as: Me.
-8. Who has access: Anyone.
-9. Bam Deploy va cap quyen truy cap cho script.
-10. Copy Web app URL.
-11. Mo `index.html`, tim `const GOOGLE_SCRIPT_URL`.
-12. Thay URL hien tai bang Web app URL moi.
-
-Sau khi ket noi, lead se duoc ghi vao sheet `AIBIZ Leads` va gui email thong bao ve `phumanhai@gmail.com`.
 
 ## Deploy GitHub Pages
 
-Upload `index.html`, `google-apps-script.gs` va thu muc `assets` len repository. Bat Settings -> Pages -> Deploy from branch -> main/root.
+Day len nhanh `main` cua repo `phumanhai/aibiz` (GitHub Pages tu deploy). Bat Settings -> Pages -> Deploy from branch -> main/root.
 
 ## Ghi chu bao tri
 
