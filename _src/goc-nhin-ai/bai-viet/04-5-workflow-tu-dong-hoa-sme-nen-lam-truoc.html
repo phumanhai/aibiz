@@ -1,0 +1,79 @@
+slug: 5-workflow-tu-dong-hoa-sme-nen-lam-truoc
+title: 5 workflow tự động hóa (n8n/Make + AI) SME nên làm trước
+description: 5 workflow tự động hóa kết hợp AI mà doanh nghiệp SME có thể làm trước với n8n, Make hoặc Zapier: tiếp nhận lead, chăm sóc sau bán, báo cáo tuần, xử lý email và tài liệu, lịch nội dung.
+tag: Tự động hóa
+image: 04-workflow-tu-dong-hoa.svg
+image_alt: Sơ đồ luồng tự động hóa: form và email đi vào bước AI xử lý, sau đó ghi Google Sheet, CRM và gửi thông báo
+date: 2026-12-05
+related: ai-agent-cho-sales-marketing, sme-nen-bat-dau-ung-dung-ai-tu-dau, lo-trinh-trien-khai-ai-30-90-ngay
+---
+<p>Nhiều doanh nghiệp nghĩ tự động hóa là việc của công ty lớn, cần đội kỹ thuật và phần mềm đắt tiền. Thực tế, với các công cụ kết nối như <strong>n8n, Make hoặc Zapier</strong>, cộng thêm một bước AI xử lý văn bản, doanh nghiệp SME hoàn toàn có thể tự động hóa những việc lặp lại hằng ngày với chi phí vừa phải.</p>
+<p>Bài viết giới thiệu 5 workflow tôi thường gợi ý doanh nghiệp làm trước, vì dữ liệu thường đã có sẵn, rủi ro thấp và hiệu quả dễ thấy.</p>
+
+<h2 id="hieu-dung">Hiểu đúng: tự động hóa + AI là gì</h2>
+<p>Một workflow tự động hóa gồm ba phần:</p>
+<ul>
+<li><strong>Sự kiện kích hoạt:</strong> có người điền form, có email mới, đến 8 giờ sáng thứ Hai…</li>
+<li><strong>Các bước xử lý:</strong> lấy dữ liệu, lọc, chuyển đổi, và ở bước cần “hiểu nội dung” thì giao cho AI (phân loại, tóm tắt, soạn thảo).</li>
+<li><strong>Đầu ra:</strong> ghi vào Google Sheet hoặc CRM, gửi email, gửi thông báo cho người phụ trách.</li>
+</ul>
+<p>Phần tự động hóa đảm bảo việc chạy đúng giờ, đúng bước, không bỏ sót. Phần AI xử lý những việc trước đây cần người đọc và viết. Kết hợp hai phần này tạo ra workflow vừa ổn định vừa linh hoạt.</p>
+
+<h2 id="workflow-1">Workflow 1: Tiếp nhận và phân loại lead</h2>
+<p><strong>Vấn đề:</strong> lead đến từ nhiều nguồn (form website, fanpage, quảng cáo), ghi chép không đều, phản hồi chậm, có lead bị bỏ quên.</p>
+<p><strong>Luồng gợi ý:</strong></p>
+<ol>
+<li>Có lead mới từ form hoặc nền tảng quảng cáo.</li>
+<li>AI đọc nội dung, phân loại nhu cầu và gắn mức ưu tiên.</li>
+<li>Ghi vào một bảng lead chung (Google Sheet hoặc CRM), kèm nguồn và thời gian.</li>
+<li>Gửi thông báo ngay cho sales phụ trách, lead ưu tiên cao được đánh dấu rõ.</li>
+<li>Gửi email xác nhận cho khách: đã nhận thông tin, khi nào sẽ được liên hệ.</li>
+</ol>
+<p><strong>Chỉ số đo:</strong> thời gian từ lúc khách để lại thông tin đến lúc được liên hệ lần đầu; số lead bị bỏ sót.</p>
+
+<h2 id="workflow-2">Workflow 2: Chăm sóc khách hàng sau bán</h2>
+<p><strong>Vấn đề:</strong> sau khi bán xong, việc hỏi thăm, hướng dẫn sử dụng, nhắc gia hạn phụ thuộc trí nhớ của từng người.</p>
+<p><strong>Luồng gợi ý:</strong> khi đơn hàng chuyển trạng thái “hoàn thành”, hệ thống lên lịch các mốc chăm sóc (ví dụ sau 3 ngày, 30 ngày, trước hạn gia hạn). Đến mốc, AI soạn tin nhắn phù hợp với sản phẩm khách đã mua; nhân viên xem và gửi, hoặc gửi tự động với những mẫu đã được duyệt sẵn.</p>
+<p><strong>Chỉ số đo:</strong> tỷ lệ khách được chăm sóc đúng mốc; tỷ lệ mua lại hoặc gia hạn.</p>
+
+<h2 id="workflow-3">Workflow 3: Báo cáo tuần tự động</h2>
+<p><strong>Vấn đề:</strong> mỗi tuần mất vài giờ gom số liệu từ nhiều file, dán vào báo cáo, viết nhận xét.</p>
+<p><strong>Luồng gợi ý:</strong></p>
+<ol>
+<li>Sáng thứ Hai, workflow tự lấy số liệu tuần trước từ các nguồn (Sheet bán hàng, CRM, quảng cáo).</li>
+<li>Tính các chỉ số chính và so sánh với tuần trước.</li>
+<li>AI viết phần nhận xét ngắn: tăng giảm ở đâu, điểm bất thường cần xem.</li>
+<li>Gửi báo cáo qua email hoặc nhóm chat của ban lãnh đạo.</li>
+</ol>
+<p><strong>Chỉ số đo:</strong> số giờ làm báo cáo mỗi tuần; báo cáo có đến đúng giờ không.</p>
+<div class="note">Với báo cáo, AI chỉ nên <strong>viết nhận xét dựa trên số liệu đã được tính sẵn</strong>. Việc tính toán nên do công thức hoặc công cụ tự động hóa đảm nhận để tránh sai số.</div>
+
+<h2 id="workflow-4">Workflow 4: Xử lý email và tài liệu đầu vào</h2>
+<p><strong>Vấn đề:</strong> hộp thư chung nhận hàng chục email mỗi ngày (hỏi giá, hóa đơn, hồ sơ ứng tuyển, khiếu nại), phải có người đọc và chuyển tiếp.</p>
+<p><strong>Luồng gợi ý:</strong> AI đọc email mới, phân loại theo chủ đề, trích xuất thông tin chính (tên khách, mã đơn, số tiền, hạn xử lý), ghi vào bảng theo dõi và chuyển cho đúng bộ phận. Với các câu hỏi thường gặp, AI soạn sẵn bản trả lời nháp để nhân viên duyệt.</p>
+<p><strong>Chỉ số đo:</strong> thời gian từ lúc nhận email đến lúc chuyển đúng người; số email bị sót.</p>
+
+<h2 id="workflow-5">Workflow 5: Lịch nội dung marketing</h2>
+<p><strong>Vấn đề:</strong> nội dung đăng không đều, lúc dồn dập lúc im lặng, mỗi lần viết đều bắt đầu từ trang trắng.</p>
+<p><strong>Luồng gợi ý:</strong> người phụ trách marketing điền chủ đề và thông tin chính vào một bảng lịch nội dung. Workflow lấy từng dòng đến hạn, AI soạn bản nháp theo hướng dẫn giọng văn thương hiệu, lưu vào thư mục duyệt và nhắc người phụ trách. Sau khi duyệt, bài được lên lịch đăng.</p>
+<p><strong>Chỉ số đo:</strong> số bài đăng đúng lịch mỗi tháng; thời gian từ ý tưởng đến bài hoàn chỉnh.</p>
+
+<h2 id="chon-cong-cu">Chọn công cụ nào: n8n, Make hay Zapier</h2>
+<table>
+<thead><tr><th>Công cụ</th><th>Phù hợp khi</th></tr></thead>
+<tbody>
+<tr><td>Zapier</td><td>Cần làm nhanh, ít kỹ thuật, kết nối các ứng dụng phổ biến; chi phí tăng theo số lần chạy.</td></tr>
+<tr><td>Make</td><td>Workflow có nhiều nhánh, cần giao diện kéo thả trực quan, chi phí vừa phải.</td></tr>
+<tr><td>n8n</td><td>Muốn kiểm soát dữ liệu tốt hơn, có thể tự cài đặt trên máy chủ riêng, workflow phức tạp; cần người có chút nền tảng kỹ thuật.</td></tr>
+</tbody>
+</table>
+<p>Không có công cụ “tốt nhất”. Hãy chọn theo năng lực đội ngũ, yêu cầu về dữ liệu và ngân sách. Quan trọng hơn công cụ là workflow được thiết kế rõ ràng và có người phụ trách.</p>
+
+<h2 id="luu-y">Lưu ý để workflow chạy bền</h2>
+<ul>
+<li><strong>Bắt đầu với một workflow,</strong> chạy ổn 2–4 tuần rồi mới làm cái tiếp theo.</li>
+<li><strong>Có thông báo khi lỗi.</strong> Workflow hỏng âm thầm nguy hiểm hơn không có workflow.</li>
+<li><strong>Ghi lại cấu hình,</strong> tài khoản kết nối và người phụ trách để không phụ thuộc vào một người.</li>
+<li><strong>Không đưa dữ liệu nhạy cảm</strong> vào bước AI nếu không cần thiết; chỉ gửi đúng phần dữ liệu AI cần xử lý.</li>
+</ul>
+<p>Nếu anh chị chưa chắc nên tự động hóa việc nào trước, “Checklist chọn workflow AI đầu tiên cho SME” có danh sách 12 workflow thường gặp và ma trận ưu tiên để tự chấm điểm. Cần người cùng thiết kế, AIBIZ có thể giúp ngay từ buổi Audit AI 30 phút.</p>

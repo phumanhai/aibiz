@@ -626,6 +626,20 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .sec-white .card{background:var(--ivory);border-color:var(--line-warm);box-shadow:none}
 .sec-white .card:before{display:none}
 .sec-white .card:hover{box-shadow:0 14px 30px rgba(var(--navy-deep-rgb),.08)}
+/* Mục Góc nhìn AI trên trang chủ – 2026-12-05 */
+.home-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.post-card{display:flex;flex-direction:column;border:1px solid var(--line-warm);border-radius:20px;overflow:hidden;background:var(--ivory);transition:box-shadow var(--motion-fast) var(--ease-smooth),border-color var(--motion-fast) var(--ease-smooth)}
+.post-card:hover{border-color:var(--moss-light);box-shadow:0 14px 30px rgba(var(--navy-deep-rgb),.08)}
+.post-card a{color:inherit;text-decoration:none}
+.post-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line-warm)}
+.post-card .tag{display:inline-block;margin:16px 18px 0;font-size:13px;font-weight:700;color:var(--moss)}
+.post-card h3{margin:6px 18px 8px;font-size:19px;line-height:1.35;color:var(--navy)}
+.post-card a:hover h3{color:var(--moss)}
+.post-card p{margin:0 18px 12px;font-size:15px;line-height:1.6;color:var(--muted)}
+.post-card .post-meta{margin-top:auto;padding-bottom:16px;font-size:14px}
+.home-posts-more{text-align:center;margin:26px 0 0}
+@media (max-width:1080px){.home-posts{grid-template-columns:repeat(2,1fr)}.home-posts .post-card:nth-child(3){display:none}}
+@media (max-width:680px){.home-posts{grid-template-columns:1fr}.home-posts .post-card:nth-child(3){display:flex}.home-posts .post-card:nth-child(n+3){display:none}.post-card p:not(.post-meta){display:none}}
 </style>
 </head>
 <body>
@@ -641,6 +655,7 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 <a href="#dich-vu">Dịch vụ</a>
 <a href="#quy-trinh">Quy trình</a>
 <a href="#chuyen-gia">Chuyên gia</a>
+<a href="/goc-nhin-ai/">Góc nhìn AI</a>
 <a href="#faq">FAQ</a>
 </nav>
 <div class="nav-cta">
@@ -655,6 +670,7 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 <a href="#dich-vu">Dịch vụ</a>
 <a href="#quy-trinh">Quy trình</a>
 <a href="#chuyen-gia">Chuyên gia</a>
+<a href="/goc-nhin-ai/">Góc nhìn AI</a>
 <a href="#faq">FAQ</a>
 <a href="#lien-he">Đăng ký Audit AI</a>
 </div>
@@ -926,6 +942,19 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 </div>
 </div>
 </section>
+<!-- GOC-NHIN-AI:START -->
+<section class="section sec-white" id="goc-nhin-ai">
+<div class="container">
+<div class="section-head reveal">
+<div class="eyebrow"><span class="dot"></span>Góc nhìn AI</div>
+<h2>Bài viết mới</h2>
+<p>Góc nhìn thực tế về ứng dụng AI cho doanh nghiệp SME: bắt đầu từ đâu, triển khai thế nào và đo hiệu quả ra sao.</p>
+</div>
+<div class="home-posts reveal"><article class="post-card"><a href="/goc-nhin-ai/sme-nen-bat-dau-ung-dung-ai-tu-dau/"><img src="/assets/goc-nhin-ai/01-bat-dau-ung-dung-ai.svg" alt="" width="1200" height="675" loading="lazy"/><span class="tag">Bắt đầu với AI</span><h3>Doanh nghiệp SME nên bắt đầu ứng dụng AI từ đâu?</h3></a><p>Cách chọn đúng điểm bắt đầu ứng dụng AI cho doanh nghiệp SME: bắt đầu từ bài toán thay vì công cụ, chấm điểm workflow, chạy thử nhỏ 4 tuần và đo bằng chỉ số rõ ràng.</p><p class="post-meta"><time datetime="2026-12-05">05/12/2026</time> · 6 phút đọc</p></article><article class="post-card"><a href="/goc-nhin-ai/lo-trinh-trien-khai-ai-30-90-ngay/"><img src="/assets/goc-nhin-ai/02-lo-trinh-30-90-ngay.svg" alt="" width="1200" height="675" loading="lazy"/><span class="tag">Lộ trình</span><h3>Lộ trình triển khai AI 30–90 ngày cho doanh nghiệp SME</h3></a><p>Lộ trình 3 chặng giúp doanh nghiệp SME đưa AI vào vận hành trong 30–90 ngày: chẩn đoán và chọn bài toán, làm MVP chạy thật, đo hiệu quả và chuyển giao cho đội ngũ.</p><p class="post-meta"><time datetime="2026-12-05">05/12/2026</time> · 5 phút đọc</p></article><article class="post-card"><a href="/goc-nhin-ai/ai-agent-cho-sales-marketing/"><img src="/assets/goc-nhin-ai/03-ai-agent-sales-marketing.svg" alt="" width="1200" height="675" loading="lazy"/><span class="tag">AI Agent</span><h3>AI Agent là gì? 7 việc AI Agent làm được cho sales và marketing</h3></a><p>Giải thích dễ hiểu AI Agent khác chatbot thế nào, 7 việc AI Agent hỗ trợ đội sales và marketing SME, cách thiết kế một Agent và những giới hạn cần biết trước khi triển khai.</p><p class="post-meta"><time datetime="2026-12-05">05/12/2026</time> · 5 phút đọc</p></article></div>
+<p class="home-posts-more reveal"><a class="btn btn-secondary" href="/goc-nhin-ai/">Xem tất cả bài viết</a></p>
+</div>
+</section>
+<!-- GOC-NHIN-AI:END -->
 <section class="section sec-ivory" id="faq">
 <div class="container">
 <div class="section-head reveal">
@@ -1014,6 +1043,7 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 <a href="#lien-he">Đăng ký Audit AI</a>
 <a href="#audit-ai">Xem đầu ra buổi audit</a>
 <a href="#tai-lieu">Tài liệu miễn phí</a>
+<a href="/goc-nhin-ai/">Góc nhìn AI</a>
 </div>
 </div>
 <div class="copyright">© 2026 AIBIZ. All rights reserved. · <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></div>
