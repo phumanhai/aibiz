@@ -79,8 +79,10 @@ def head(title, desc, url, image, ogtype, ld):
 <link rel="canonical" href="{url}"/>
 <meta name="robots" content="index, follow"/>
 <meta name="theme-color" content="#12263F"/>
-<link rel="icon" href="/favicon.ico" sizes="48x48"/>
-<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
+<link rel="icon" type="image/png" href="/assets/favicon-32.png?v=2" sizes="32x32"/>
+<link rel="icon" type="image/png" href="/assets/icon-192.png?v=2" sizes="192x192"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"/>
 <meta property="og:type" content="{ogtype}"/>
 <meta property="og:locale" content="vi_VN"/>
 <meta property="og:site_name" content="AIBIZ"/>
