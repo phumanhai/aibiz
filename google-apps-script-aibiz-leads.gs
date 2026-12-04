@@ -2,18 +2,15 @@
 // và tự gửi tài liệu miễn phí cho người đăng ký có chọn nhận tài liệu + điền email hợp lệ.
 // Cập nhật: 04/12/2026.
 //
-// CÀI ĐẶT (làm một lần, xem README mục "Form đăng ký & tài liệu miễn phí"):
-//   1. Tạo Google Sheet mới tên "AIBIZ Leads" -> Tiện ích mở rộng -> Apps Script.
-//   2. Xóa code mẫu, dán toàn bộ file này, bấm Lưu.
-//   3. Triển khai -> Tùy chọn triển khai mới -> Loại: Ứng dụng web
-//      Thực thi với tư cách: Tôi · Người có quyền truy cập: Bất kỳ ai -> Triển khai -> cấp quyền.
-//   4. Sao chép URL Ứng dụng web (đuôi /exec) gửi lại để gắn vào index.html.
+// Đang chạy trong project Apps Script "AIBIZ Leads" (gắn với Google Sheet có tab "AIBIZ Leads").
+// Giữ nguyên 10 cột cũ của Sheet, các cột mới nối thêm phía sau.
+// Trước khi dán vào Apps Script: điền NOTIFY_EMAIL (email nhận báo lead).
 // SỬA CODE SAU NÀY: Triển khai -> Quản lý các lần triển khai -> sửa (bút chì) -> Phiên bản: Phiên bản mới
 //   -> Triển khai. Làm vậy để GIỮ NGUYÊN URL đang dùng trên website.
 
 var SPREADSHEET_ID = '';          // để trống khi script gắn trực tiếp vào Sheet (cách cài ở trên)
-var SHEET_NAME = 'Leads';
-var NOTIFY_EMAIL = '';            // để trống = gửi về chính tài khoản Google sở hữu script
+var SHEET_NAME = 'AIBIZ Leads';
+var NOTIFY_EMAIL = '';            // điền email nhận báo lead (để trống = không gửi email báo)
 var ZALO_URL = 'https://zalo.me/0983423822';
 var SITE_URL = 'https://aibiz.com.vn';
 
@@ -27,10 +24,11 @@ var GUIDES = {
   }
 };
 
+// 10 cột đầu giữ đúng thứ tự Sheet cũ; từ cột 11 là cột mới.
 var HEADERS = [
-  'Thoi gian', 'Ho va ten', 'Doanh nghiep', 'Chuc vu', 'So dien thoai', 'Email', 'Nhu cau quan tam',
-  'Biet den AIBIZ tu dau', 'Noi dung', 'Tai lieu dang ky', 'Da gui tai lieu', 'Dong y xu ly du lieu',
-  'utm_source', 'utm_medium', 'utm_campaign', 'Referrer', 'Trang gui'
+  'Thời gian', 'Họ và tên', 'Doanh nghiệp', 'Chức vụ', 'Số điện thoại', 'Email', 'Nhu cầu quan tâm',
+  'Biết đến từ đâu', 'Nội dung cần tư vấn', 'Trang gửi form',
+  'Tài liệu đăng ký', 'Đã gửi tài liệu', 'Đồng ý xử lý dữ liệu', 'utm_source', 'utm_medium', 'utm_campaign', 'Referrer'
 ];
 
 function clean_(v, max) {
@@ -73,9 +71,13 @@ function doPost(e) {
     lock.waitLock(10000);
     var ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-    if (sheet.getLastRow() === 0 || sheet.getLastColumn() < HEADERS.length) {
+    if (sheet.getLastRow() === 0) {
       sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
       sheet.setFrozenRows(1);
+    } else if (sheet.getLastColumn() < HEADERS.length) {
+      // Chỉ bổ sung tiêu đề cho các cột mới, không ghi đè tiêu đề cũ
+      var from = Math.max(sheet.getLastColumn(), 10) + 1;
+      sheet.getRange(1, from, 1, HEADERS.length - from + 1).setValues([HEADERS.slice(from - 1)]);
     }
 
     var guideSent = false;
@@ -86,23 +88,24 @@ function doPost(e) {
     var row = [
       new Date(), name, clean_(data.company, 120), clean_(data.title, 80),
       "'" + phone.replace(/^'/, ''), email, clean_(data.need, 60), clean_(data.source, 60),
-      clean_(data.message, 2000), guideKey ? GUIDES[guideKey].title : '', guideSent ? 'Co' : '',
-      data.consent === 'yes' ? 'Co' : '', clean_(data.utm_source, 100), clean_(data.utm_medium, 100),
-      clean_(data.utm_campaign, 100), clean_(data.referrer, 200), clean_(data.pageUrl, 200)
+      clean_(data.message, 2000), clean_(data.pageUrl, 200),
+      guideKey ? GUIDES[guideKey].title : '', guideKey ? (guideSent ? 'Đã gửi' : 'Chưa gửi được') : '',
+      data.consent === 'yes' ? 'Có' : '', clean_(data.utm_source, 100), clean_(data.utm_medium, 100),
+      clean_(data.utm_campaign, 100), clean_(data.referrer, 200)
     ];
     sheet.appendRow(row);
     lock.releaseLock();
 
-    try {
+    if (NOTIFY_EMAIL) try {
       MailApp.sendEmail({
-        to: NOTIFY_EMAIL || Session.getEffectiveUser().getEmail(),
+        to: NOTIFY_EMAIL,
         subject: '[AIBIZ] Lead mới: ' + name + ' – ' + (row[2] || 'chưa ghi doanh nghiệp'),
         body: 'Có đăng ký mới từ aibiz.com.vn\n\n' +
           'Họ tên: ' + name + '\nDoanh nghiệp: ' + row[2] + '\nChức vụ: ' + row[3] +
           '\nĐiện thoại: ' + phone + '\nEmail: ' + email + '\nNhu cầu: ' + row[6] +
           '\nBiết đến từ: ' + row[7] + '\nNội dung: ' + row[8] +
-          '\nTài liệu đăng ký: ' + (row[9] || 'không') + (guideKey ? (guideSent ? ' (đã gửi)' : ' (CHƯA gửi được)') : '') +
-          '\nUTM: ' + [row[12], row[13], row[14]].join(' / ') +
+          '\nTài liệu đăng ký: ' + (row[10] || 'không') + (row[11] ? ' (' + row[11] + ')' : '') +
+          '\nUTM: ' + [row[13], row[14], row[15]].join(' / ') + '\nTrang gửi: ' + row[9] +
           '\n\nMở Google Sheet: ' + ss.getUrl()
       });
     } catch (_) {}   // lỗi email không làm mất lead: lead đã nằm trong Sheet
@@ -120,10 +123,9 @@ function esc_(v) {
 
 function sendGuide_(email, name, guide) {
   var hi = 'Chào anh/chị ' + name + ',';
-  MailApp.sendEmail({
+  var opts = {
     to: email,
     name: 'AIBIZ – AI for Business Growth',
-    replyTo: NOTIFY_EMAIL || Session.getEffectiveUser().getEmail(),
     subject: 'Tài liệu anh/chị đã đăng ký: ' + guide.title,
     body: hi + '\n\nCảm ơn anh/chị đã đăng ký nhận tài liệu tại aibiz.com.vn.\n\n' +
       'Tải tài liệu "' + guide.title + '" (PDF): ' + guide.url + '\n\n' +
@@ -142,5 +144,7 @@ function sendGuide_(email, name, guide) {
       '<a href="' + SITE_URL + '/#lien-he" style="color:#2F6B4F">buổi Audit AI 30 phút miễn phí</a>.</p>' +
       '<p>Cần trao đổi thêm, anh/chị trả lời email này hoặc nhắn <a href="' + ZALO_URL + '" style="color:#2F6B4F">Zalo 098 342 3822</a>.</p>' +
       '<p>Ngô Phú Mạnh<br>AIBIZ – AI for Business Growth<br><a href="' + SITE_URL + '" style="color:#2F6B4F">aibiz.com.vn</a></p></div>'
-  });
+  };
+  if (NOTIFY_EMAIL) opts.replyTo = NOTIFY_EMAIL;
+  MailApp.sendEmail(opts);
 }

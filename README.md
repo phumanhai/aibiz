@@ -51,16 +51,12 @@ Form `#leadForm` gửi JSON (Content-Type `text/plain`) tới Apps Script Web Ap
 và đọc phản hồi `{ ok, guide }`. Người đăng ký tick "Gửi tôi tài liệu miễn phí" + điền email sẽ được script tự gửi link PDF;
 trang cũng hiện link tải ngay.
 
-**Cài Apps Script (một lần):**
+**Apps Script đang chạy:** project "AIBIZ Leads" (script.google.com), gắn với Google Sheet "AIBIZ Leads", tab "AIBIZ Leads".
+URL Web App giữ nguyên từ bản đầu (biến `GOOGLE_SCRIPT_URL`). 10 cột cũ giữ nguyên, các cột mới (tài liệu, đã gửi, đồng ý, UTM, referrer) nối phía sau.
+Bản trong repo để trống `NOTIFY_EMAIL`; bản chạy thật đã điền email nhận báo lead.
 
-1. Tạo Google Sheet mới tên `AIBIZ Leads` bằng tài khoản muốn nhận lead.
-2. Trong Sheet: Tiện ích mở rộng -> Apps Script. Xóa code mẫu, dán toàn bộ `google-apps-script-aibiz-leads.gs`, bấm Lưu.
-3. Triển khai -> Tùy chọn triển khai mới -> Loại: Ứng dụng web. Thực thi với tư cách: Tôi. Người có quyền truy cập: Bất kỳ ai.
-4. Bấm Triển khai, cấp quyền (Sheet + gửi email). Sao chép URL Ứng dụng web (đuôi `/exec`).
-5. Thay URL đó vào `const GOOGLE_SCRIPT_URL` trong `index.html`.
-
-Email báo lead gửi về chính tài khoản Google sở hữu script (biến `NOTIFY_EMAIL` để trống).
-Sửa script sau này: Triển khai -> Quản lý các lần triển khai -> sửa -> Phiên bản mới -> Triển khai (giữ nguyên URL).
+**Sửa script:** dán code mới vào project -> Lưu -> Triển khai -> Quản lý các lần triển khai -> sửa -> Phiên bản mới -> Triển khai
+(giữ nguyên URL). Lần cập nhật 04/12/2026 lên Version 2.
 
 **Thêm tài liệu mới:** in PDF vào `tai-lieu/`, thêm một mục vào `GUIDES` trong script và thêm lựa chọn trên form.
 
