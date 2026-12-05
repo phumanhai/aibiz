@@ -122,6 +122,7 @@ def build_index(posts):
 {CTA}
 </main>
 {FOOTER}
+<script src="/assets/zalo-link.js?v=1" defer></script>
 </body>
 </html>
 '''
@@ -162,6 +163,7 @@ def build_post(p, posts):
 {"<section class='related'><h2>Bài viết liên quan</h2><ul>" + related + "</ul></section>" if related else ""}
 </main>
 {FOOTER}
+<script src="/assets/zalo-link.js?v=1" defer></script>
 </body>
 </html>
 '''
