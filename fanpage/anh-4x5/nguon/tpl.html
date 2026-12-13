@@ -52,6 +52,8 @@ h1 em{font-style:normal;color:var(--lime)}
 <script>
 const L='<img class="logo" src="logo-aibiz-the.png">';
 const D={
+bv01:{chip:'KINH NGHIỆM THỰC CHIẾN',h:'<em>5 việc</em> SME nên<br>tự động hóa trước',
+ body:`<div class="rows" style="gap:16px">${['Phân loại khách tiềm năng','Chăm sóc khách sau bán','Báo cáo tuần','Email và chứng từ đầu vào','Lịch nội dung marketing'].map((t,i)=>`<div class="row" style="padding:20px 30px"><div class="k ${i==0?'lime':''}" style="min-width:70px;height:70px">${i+1}</div><div class="t" style="font-size:42px">${t}</div></div>`).join('')}</div>`,cta:'Chọn 1 việc, chạy 30 ngày'},
 bv02:{chip:'HỎI NHANH',h:'Đưa AI vào công ty,<br>anh chị <em>kẹt ở đâu?</em>',
  body:`<div class="grid">${[['A','Chưa biết bắt đầu từ đâu'],['B','Sợ tốn tiền mà không ra gì'],['C','Thiếu người làm kỹ thuật'],['D','Nhân viên không chịu dùng']].map(o=>`<div class="opt"><b>${o[0]}</b><p>${o[1]}</p></div>`).join('')}</div>`,cta:'Bình luận A, B, C hoặc D'},
 bv03:{chip:'TÀI LIỆU MIỄN PHÍ',h:'Checklist<br><em>Audit AI 5 câu</em>',
