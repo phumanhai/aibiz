@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<link rel="stylesheet" href="package/500.css"><link rel="stylesheet" href="package/700.css">
+<link rel="stylesheet" href="package/800.css"><link rel="stylesheet" href="package/900.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--lime:#A6F23A;--blue:#2F7BFF;--navy:#050E24;--ink:#EAF1FF;--mute:#9DB0D6}
+body{width:1080px;height:1350px;overflow:hidden;font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(--navy)}
+.c{position:relative;width:1080px;height:1350px;padding:84px 80px 80px;display:flex;flex-direction:column;overflow:hidden;
+ background:radial-gradient(900px 700px at 100% 0%,rgba(47,123,255,.55),transparent 60%),
+ radial-gradient(700px 600px at 0% 100%,rgba(166,242,58,.16),transparent 60%),
+ linear-gradient(160deg,#081A44 0%,#050E24 55%,#030918 100%)}
+.c:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 70%)}
+.c>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:flex-start;height:132px}
+.chip{display:inline-block;font-weight:800;font-size:30px;letter-spacing:.12em;color:var(--lime);border:3px solid var(--lime);border-radius:100px;padding:14px 30px;margin-top:20px}
+.logo{width:132px;height:126px;border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+h1{white-space:nowrap;font-weight:900;font-size:100px;line-height:1.06;letter-spacing:-.025em;margin-top:56px}
+h1 em{font-style:normal;color:var(--lime)}
+.sub{font-weight:500;font-size:40px;line-height:1.35;color:var(--mute);margin-top:30px}
+.body{flex:1;padding:36px 0;display:flex;flex-direction:column;justify-content:center}
+.foot{display:flex;justify-content:space-between;align-items:center}
+.cta{background:var(--lime);color:#06122E;font-weight:900;font-size:40px;border-radius:100px;padding:26px 46px;box-shadow:0 0 60px rgba(166,242,58,.35)}
+.url{font-weight:700;font-size:30px;color:var(--mute);letter-spacing:.02em}
+/* grid A-D */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.opt{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);border-radius:28px;padding:30px 32px;min-height:190px}
+.opt b{display:inline-flex;width:68px;height:68px;border-radius:20px;background:var(--blue);color:#fff;font-weight:900;font-size:40px;align-items:center;justify-content:center}
+.opt p{font-weight:700;font-size:40px;line-height:1.2;margin-top:20px}
+/* list rows */
+.rows{display:flex;flex-direction:column;gap:22px}
+.row{display:flex;align-items:center;gap:30px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:28px;padding:28px 34px}
+.row .k{flex:none;min-width:84px;height:84px;padding:0 16px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px;background:var(--blue);color:#fff}
+.row .t{font-weight:700;font-size:44px;line-height:1.2}
+.row .t small{display:block;font-weight:500;font-size:34px;color:var(--mute);margin-top:6px}
+.g{background:#22C55E!important}.a{background:#F59E0B!important;color:#1a1000!important}.r{background:#EF4444!important}
+.lime{background:var(--lime)!important;color:#06122E!important}
+/* big number */
+.big{margin-top:30px;display:flex;align-items:flex-end;gap:30px}
+.big .n{font-weight:900;font-size:300px;line-height:.8;letter-spacing:-.05em;background:linear-gradient(180deg,#fff 20%,#7FB2FF);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 50px rgba(47,123,255,.5))}
+.big .u{font-weight:800;font-size:54px;line-height:1.15;padding-bottom:22px}
+.big .u span{display:block;color:var(--lime)}
+.stmt{white-space:nowrap;font-weight:900;font-size:150px;line-height:1;letter-spacing:-.04em}
+.stmt div:last-child{color:var(--lime)}
+.bar{height:8px;width:160px;background:var(--lime);border-radius:8px;margin:44px 0 36px}
+.stair{display:flex;align-items:flex-end;gap:22px;height:560px}
+.st{flex:1;border-radius:26px 26px 0 0;padding:30px 26px;display:flex;flex-direction:column;justify-content:flex-start;background:linear-gradient(180deg,rgba(47,123,255,.9),rgba(47,123,255,.25));border:2px solid rgba(255,255,255,.18)}
+.st .lv{font-weight:900;font-size:92px;line-height:1}
+.st p{font-weight:700;font-size:36px;line-height:1.2;margin-top:14px}
+.st:last-child{background:linear-gradient(180deg,rgba(166,242,58,.95),rgba(166,242,58,.25));color:#06122E}
+</style></head><body><div class="c" id="c"></div>
+<script>
+const L='<img class="logo" src="logo-aibiz-the.png">';
+const D={
+bv02:{chip:'HỎI NHANH',h:'Đưa AI vào công ty,<br>anh chị <em>kẹt ở đâu?</em>',
+ body:`<div class="grid">${[['A','Chưa biết bắt đầu từ đâu'],['B','Sợ tốn tiền mà không ra gì'],['C','Thiếu người làm kỹ thuật'],['D','Nhân viên không chịu dùng']].map(o=>`<div class="opt"><b>${o[0]}</b><p>${o[1]}</p></div>`).join('')}</div>`,cta:'Bình luận A, B, C hoặc D'},
+bv03:{chip:'TÀI LIỆU MIỄN PHÍ',h:'Checklist<br><em>Audit AI 5 câu</em>',
+ body:`<div class="rows">${['Việc nào làm trước','Dữ liệu nào được dùng','Ai chịu trách nhiệm'].map(t=>`<div class="row"><div class="k lime">✓</div><div class="t">${t}</div></div>`).join('')}</div><div class="sub" style="color:var(--ink);font-weight:700;font-size:44px;margin-top:36px">15 phút. Không cần biết kỹ thuật.</div>`,cta:'Bình luận AUDIT để nhận'},
+bv04:{chip:'KINH NGHIỆM THỰC CHIẾN',h:'Chia dữ liệu <em>3 mức</em><br>trước khi dùng AI',
+ body:`<div class="rows">${[['g','Công khai','Dùng thoải mái'],['a','Nội bộ','Chỉ tài khoản công ty đã duyệt'],['r','Nhạy cảm','Ẩn danh, hoặc không đưa vào']].map((r,i)=>`<div class="row"><div class="k ${r[0]}">${i+1}</div><div class="t">${r[1]}<small>${r[2]}</small></div></div>`).join('')}</div>`,cta:'Đủ 8 quy tắc ở bài viết'},
+bv05:{chip:'QUAN ĐIỂM',h:'',
+ body:`<div class="stmt"><div>AI soạn.</div><div>Người duyệt.</div></div><div class="bar"></div><div class="sub" style="font-size:46px;color:var(--ink);font-weight:700">Chưa có người duyệt,<br>chưa đưa vào vận hành.</div>`,cta:'Anh chị đồng ý không?'},
+bv06:{chip:'CASE THẬT CỦA AIBIZ',h:'10 video đăng dồn<br><em>trong 2 ngày</em>',
+ body:`<div class="big"><div class="n">28</div><div class="u">lượt xem<span>tổng cộng</span></div></div>
+ <div class="rows" style="margin-top:50px"><div class="row"><div class="k r">✕</div><div class="t">Đăng dồn rồi im 27 ngày</div></div><div class="row"><div class="k lime">✓</div><div class="t">Sửa: đăng đều mỗi ngày</div></div></div>`,cta:'Đều đặn hơn bùng nổ'},
+bv07:{chip:'HỎI NHANH · NHÂN SỰ',h:'Nhân sự giao việc gì<br><em>cho AI trước?</em>',
+ body:`<div class="grid">${[['A','Viết mô tả công việc'],['B','Lọc và tóm tắt CV'],['C','Trả lời câu hỏi chính sách'],['D','Gom dữ liệu đánh giá']].map(o=>`<div class="opt"><b>${o[0]}</b><p>${o[1]}</p></div>`).join('')}</div>`,cta:'Bình luận A, B, C hoặc D'},
+bv08:{chip:'KINH NGHIỆM THỰC CHIẾN',h:'Lộ trình AI <em>90 ngày</em><br>cho SME',
+ body:`<div class="rows">${[['1–30','Chẩn đoán','Chọn 1–3 việc, ghi số xuất phát'],['31–60','Chạy MVP','Dữ liệu thật, người dùng thật'],['61–90','Đo và chuyển giao','Đội nội bộ tự vận hành']].map((r,i)=>`<div class="row"><div class="k ${i==2?'lime':''}" style="font-size:34px;min-width:150px">${r[0]}</div><div class="t">${r[1]}<small>${r[2]}</small></div></div>`).join('')}</div>`,cta:'Anh chị đang ở chặng nào?'},
+bv09:{chip:'TÀI LIỆU MIỄN PHÍ',h:'Trước khi lập<br><em>ngân sách AI 2027</em>',
+ body:`<div class="rows">${['Việc nào đáng làm trước?','Đang tốn bao nhiêu giờ công?','Ai chịu trách nhiệm khi sai?'].map((t,i)=>`<div class="row"><div class="k">${i+1}</div><div class="t">${t}</div></div>`).join('')}</div>`,cta:'Bình luận AUDIT để nhận'},
+bv10:{chip:'QUAN ĐIỂM',h:'Đừng đặt KPI<br><em>“ứng dụng AI”</em>',
+ body:`<div class="rows"><div class="row"><div class="k r">✕</div><div class="t">Đếm công cụ, đếm người dùng</div></div><div class="row"><div class="k lime">✓</div><div class="t">Giờ công giảm, lỗi giảm, khách được gọi lại nhanh hơn</div></div></div><div class="bar"></div><div class="sub" style="color:var(--ink);font-weight:700;font-size:46px">AI là phương tiện,<br>không phải mục tiêu.</div>`,cta:'Anh chị đang đo bằng gì?'},
+bv11:{chip:'HỎI NHANH',h:'Công ty anh chị<br><em>ở mức AI nào?</em>',
+ body:`<div class="stair"><div class="st" style="height:52%"><div class="lv">1</div><p>Hỏi đáp với AI</p></div><div class="st" style="height:76%"><div class="lv">2</div><p>Quy trình có bước AI</p></div><div class="st" style="height:100%"><div class="lv">3</div><p>AI Agent tự làm việc</p></div></div>`,cta:'Bình luận 1, 2 hoặc 3'},
+bv12:{chip:'TỔNG KẾT 2026',h:'<em>5 nguyên tắc</em> đưa AI<br>vào doanh nghiệp',
+ body:`<div class="rows" style="gap:16px">${['Bài toán trước, công cụ sau','Ít việc, chạy thật','Ghi số trước khi làm','AI soạn, người duyệt','Ẩn danh dữ liệu nhạy cảm'].map((t,i)=>`<div class="row" style="padding:20px 30px"><div class="k ${i==3?'lime':''}" style="min-width:70px;height:70px">${i+1}</div><div class="t" style="font-size:42px">${t}</div></div>`).join('')}</div>`,cta:'Audit AI miễn phí 30 phút'}
+};
+const d=D[new URLSearchParams(location.search).get('id')];
+document.getElementById('c').innerHTML=`<div class="top"><div class="chip">${d.chip}</div>${L}</div>${d.h?`<h1>${d.h}</h1>`:''}<div class="body">${d.body}</div><div class="foot"><div class="cta">${d.cta}</div><div class="url">aibiz.com.vn</div></div>`;
+document.fonts.ready.then(()=>{const h=document.querySelector('h1');if(h){let f=100;while(h.scrollWidth>h.clientWidth&&f>60){f-=2;h.style.fontSize=f+'px'}}document.body.dataset.ok=1});
+</script></body></html>
